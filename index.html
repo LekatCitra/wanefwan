@@ -3,476 +3,711 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wanefwan Store — Mockup 4 Konsep Landing Page</title>
+  <title>Wanefwan Store — Prototype Webcommerce</title>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Kanit (Heading) & Montserrat (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            heading: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Montserrat', 'system-ui', 'sans-serif'],
+            display: ['Kanit', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#18181b',
+              red: '#dc2626',
+              light: '#f4f4f5',
+            }
           }
         }
       }
     };
   </script>
+
+  <style>
+    /* Animasi Ticker / Running Info Sederhana */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    /* Transisi halus saat berpindah halaman/view */
+    .view-section {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-zinc-50 text-zinc-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- ===================================================================== -->
-  <!-- TOP SWITCHER BAR: PILIH 4 OPSI KONSEP LANDING PAGE                    -->
+  <!-- 1. TOP MOVING INFO TICKER                                             -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 py-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 text-xs font-semibold rounded bg-slate-100 text-slate-700 border border-slate-200">
-            Mockup Awal
-          </span>
-          <span class="font-heading font-bold text-slate-900 text-sm sm:text-base">
-            Wanefwan (wanefwan.store)
-          </span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="toggleCatatan()"
-            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer"
-          >
-            Info Mockup
-          </button>
-          <button
-            type="button"
-            onclick="bukaKeranjang()"
-            class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 cursor-pointer"
-          >
-            <span>Keranjang</span>
-            <span id="badge-keranjang" class="px-1.5 py-0.5 text-[11px] rounded-full bg-red-600 text-white font-bold">0</span>
-          </button>
-        </div>
+  <div class="bg-zinc-900 text-zinc-100 text-[11px] sm:text-xs font-medium overflow-hidden ticker-wrap relative z-50 border-b border-zinc-800">
+    <div class="ticker-track py-2 whitespace-nowrap">
+      <!-- Duplikasi 2x agar putaran marquee mulus -->
+      <div class="flex items-center gap-10 pr-10">
+        <span>🏁 Rilis baru: <strong>Kaos T-Shirt KA12</strong> — Ready Stock terbatas</span>
+        <span class="text-zinc-500">•</span>
+        <span>🚚 Gratis ongkir wilayah tertentu untuk pembelian minimal Rp 250.000</span>
+        <span class="text-zinc-500">•</span>
+        <span>✏️ Pre-order <strong>Produk Custom</strong> dibuka (bisa tambah nama &amp; nomor)</span>
+        <span class="text-zinc-500">•</span>
+        <span>📦 Pengiriman dari Yogyakarta ke seluruh Indonesia &amp; Worldwide</span>
+        <span class="text-zinc-500">•</span>
       </div>
-
-      <!-- Catatan Singkat Mockup (Bisa ditutup) -->
-      <div id="box-catatan" class="hidden mt-3 p-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600 leading-relaxed flex items-start justify-between gap-3">
-        <p>
-          <strong>Catatan:</strong> Ini adalah eksplorasi 4 tata letak (layout) landing page awal untuk toko merch F1 fanmade <strong>wanefwan.store</strong> (berbasis di Indonesia &amp; melayani pengiriman internasional). Gambar produk menggunakan ilustrasi vektor bersih sebagai placeholder sebelum foto katalog asli dimasukkan.
-        </p>
-        <button type="button" onclick="toggleCatatan()" class="text-slate-500 hover:text-slate-800 font-semibold shrink-0 cursor-pointer">Tutup</button>
+      <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+        <span>🏁 Rilis baru: <strong>Kaos T-Shirt KA12</strong> — Ready Stock terbatas</span>
+        <span class="text-zinc-500">•</span>
+        <span>🚚 Gratis ongkir wilayah tertentu untuk pembelian minimal Rp 250.000</span>
+        <span class="text-zinc-500">•</span>
+        <span>✏️ Pre-order <strong>Produk Custom</strong> dibuka (bisa tambah nama &amp; nomor)</span>
+        <span class="text-zinc-500">•</span>
+        <span>📦 Pengiriman dari Yogyakarta ke seluruh Indonesia &amp; Worldwide</span>
+        <span class="text-zinc-500">•</span>
       </div>
+    </div>
+  </div>
 
-      <!-- Tab Switcher 4 Konsep -->
-      <nav aria-label="Pilihan Konsep Layout" class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 lg:grid-cols-4 gap-2">
-        <button
-          type="button"
-          data-tab="konsep1"
-          onclick="gantiKonsep('konsep1')"
-          class="tab-btn text-left p-2.5 rounded-lg border text-xs transition cursor-pointer"
-        >
-          <div class="font-semibold">Konsep 1: Standar Toko</div>
-          <div class="text-[11px] opacity-80 mt-0.5 truncate">Banner + Kategori + Grid 4 Kolom</div>
+  <!-- ===================================================================== -->
+  <!-- 2. FLOATING / STICKY HEADER NAVIGATION (MOBILE RESPONSIVE)            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pointer-events-none">
+    <div class="max-w-6xl mx-auto bg-white/95 backdrop-blur-md border border-zinc-200 shadow-sm rounded-2xl px-4 sm:px-5 h-16 flex items-center justify-between pointer-events-auto">
+      
+      <!-- Logo -->
+      <button type="button" onclick="pindahView('beranda')" class="flex items-center gap-2 text-left cursor-pointer">
+        <span class="w-8 h-8 rounded-lg bg-zinc-900 text-white font-display font-bold italic text-sm flex items-center justify-center">
+          W1
+        </span>
+        <div>
+          <div class="font-display font-bold text-lg leading-none tracking-tight text-zinc-900">
+            WANEFWAN<span class="text-red-600">.</span>
+          </div>
+          <div class="text-[10px] text-zinc-500 leading-none mt-0.5">wanefwan.store</div>
+        </div>
+      </button>
+
+      <!-- Navigasi Desktop -->
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+        <button type="button" data-nav="beranda" onclick="pindahView('beranda')" class="nav-link px-3 py-2 rounded-lg transition cursor-pointer">
+          Beranda
         </button>
-
-        <button
-          type="button"
-          data-tab="konsep2"
-          onclick="gantiKonsep('konsep2')"
-          class="tab-btn text-left p-2.5 rounded-lg border text-xs transition cursor-pointer"
-        >
-          <div class="font-semibold">Konsep 2: Fokus Drop KA12</div>
-          <div class="text-[11px] opacity-80 mt-0.5 truncate">Split Hero + Detail Bahan + Grid</div>
+        <button type="button" data-nav="katalog" onclick="bukaKatalogDariNav()" class="nav-link px-3 py-2 rounded-lg transition cursor-pointer">
+          Katalog Item
         </button>
-
-        <button
-          type="button"
-          data-tab="konsep3"
-          onclick="gantiKonsep('konsep3')"
-          class="tab-btn text-left p-2.5 rounded-lg border text-xs transition cursor-pointer"
-        >
-          <div class="font-semibold">Konsep 3: Katalog &amp; Filter</div>
-          <div class="text-[11px] opacity-80 mt-0.5 truncate">Sidebar Kategori &amp; Harga + List</div>
+        <button type="button" data-nav="topteam" onclick="scrollKeTopTeam()" class="nav-link px-3 py-2 rounded-lg transition cursor-pointer">
+          Top Team
         </button>
-
-        <button
-          type="button"
-          data-tab="konsep4"
-          onclick="gantiKonsep('konsep4')"
-          class="tab-btn text-left p-2.5 rounded-lg border text-xs transition cursor-pointer"
-        >
-          <div class="font-semibold">Konsep 4: Lookbook &amp; Cerita</div>
-          <div class="text-[11px] opacity-80 mt-0.5 truncate">Foto Katalog Besar + Info Komunitas</div>
+        <button type="button" data-nav="custom" onclick="pindahView('custom')" class="nav-link px-3 py-2 rounded-lg transition cursor-pointer">
+          Custom Order
+        </button>
+        <button type="button" data-nav="dashboard" onclick="pindahView('dashboard')" class="nav-link px-3 py-2 rounded-lg transition cursor-pointer">
+          Mockup Dashboard
         </button>
       </nav>
+
+      <!-- Aksi Kanan (Search, Cart, Hamburger) -->
+      <div class="flex items-center gap-2">
+        <!-- Tombol Cari Cepat -->
+        <button
+          type="button"
+          onclick="toggleSearchBar()"
+          aria-label="Cari Produk"
+          class="p-2 rounded-xl text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </button>
+
+        <!-- Tombol Keranjang -->
+        <button
+          type="button"
+          onclick="bukaKeranjang()"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 text-xs font-semibold transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="badge-keranjang" class="px-1.5 py-0.5 text-[10px] rounded-full bg-red-600 text-white font-bold">0</span>
+        </button>
+
+        <!-- Hamburger Menu Mobile -->
+        <button
+          type="button"
+          onclick="bukaMobileMenu()"
+          aria-label="Buka Menu"
+          class="md:hidden p-2 rounded-xl border border-zinc-200 text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bar Pencarian Dropdown -->
+    <div id="search-bar-panel" class="hidden max-w-6xl mx-auto mt-2 bg-white border border-zinc-200 rounded-xl shadow-md p-3 pointer-events-auto">
+      <div class="flex items-center gap-2">
+        <input
+          id="input-cari-global"
+          type="text"
+          oninput="cariProdukGlobal(this.value)"
+          placeholder="Cari nama item (contoh: KA12, Hoodie, Keychain, Sticker)..."
+          class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:border-zinc-900"
+        />
+        <button type="button" onclick="toggleSearchBar()" class="px-3 py-2 text-xs font-semibold text-zinc-600 hover:text-zinc-900 cursor-pointer">
+          Tutup
+        </button>
+      </div>
     </div>
   </header>
 
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 z-50 hidden justify-end bg-zinc-900/40 backdrop-blur-[1px]">
+    <div class="w-72 max-w-[85vw] h-full bg-white border-l border-zinc-200 p-5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-zinc-200">
+          <span class="font-display font-bold text-lg text-zinc-900">Menu Wanefwan</span>
+          <button type="button" onclick="tutupMobileMenu()" class="p-1.5 text-zinc-500 hover:text-zinc-900 cursor-pointer">✕</button>
+        </div>
+        <div class="mt-4 flex flex-col gap-1 text-sm font-medium">
+          <button type="button" onclick="pindahView('beranda'); tutupMobileMenu();" class="text-left px-3 py-2.5 rounded-lg hover:bg-zinc-100 cursor-pointer">Beranda</button>
+          <button type="button" onclick="bukaKatalogDariNav(); tutupMobileMenu();" class="text-left px-3 py-2.5 rounded-lg hover:bg-zinc-100 cursor-pointer">Katalog Item</button>
+          <button type="button" onclick="scrollKeTopTeam(); tutupMobileMenu();" class="text-left px-3 py-2.5 rounded-lg hover:bg-zinc-100 cursor-pointer">Top Team</button>
+          <button type="button" onclick="pindahView('custom'); tutupMobileMenu();" class="text-left px-3 py-2.5 rounded-lg hover:bg-zinc-100 cursor-pointer">Custom Order</button>
+          <button type="button" onclick="pindahView('dashboard'); tutupMobileMenu();" class="text-left px-3 py-2.5 rounded-lg hover:bg-zinc-100 cursor-pointer">Mockup Dashboard</button>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-zinc-200 text-xs text-zinc-500">
+        <p class="font-semibold text-zinc-700">Instagram Resmi</p>
+        <p class="mt-1">@wanefwan • @wanefwan.store</p>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
-  <!-- KONTEN UTAMA (4 KONSEP LAYOUT BERBEDA)                                -->
+  <!-- KONTEN UTAMA (VIEW SWITCHER)                                          -->
   <!-- ===================================================================== -->
-  <main class="flex-1">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-16">
 
     <!-- =================================================================== -->
-    <!-- KONSEP 1: STANDAR E-COMMERCE (HERO + KATEGORI + GRID 4 KOLOM)       -->
+    <!-- VIEW 1: BERANDA / LANDING PAGE                                      -->
     <!-- =================================================================== -->
-    <section id="view-konsep1" class="konsep-section hidden">
-      <!-- Navbar Toko Sederhana -->
-      <div class="bg-white border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between text-sm">
-          <a href="#katalog-k1" class="font-heading font-bold text-lg text-slate-900 tracking-tight">
-            WANEFWAN<span class="text-red-600">.STORE</span>
-          </a>
-          <div class="hidden sm:flex items-center gap-6 text-slate-600 font-medium">
-            <a href="#kategori-k1" class="hover:text-slate-900">Kategori</a>
-            <a href="#katalog-k1" class="hover:text-slate-900">Katalog Produk</a>
-            <a href="#info-k1" class="hover:text-slate-900">Pengiriman</a>
+    <section id="view-beranda" class="view-section space-y-12">
+
+      <!-- HERO SECTION (Gaya Bersih ala Fuel For Fans / The Raceworks) -->
+      <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+            Koleksi Fanmade F1 • Katalog Per Item
           </div>
-          <span class="text-xs text-slate-500">ID • Worldwide Shipping</span>
-        </div>
-      </div>
-
-      <!-- Hero Banner Sederhana -->
-      <div class="bg-white border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div class="md:col-span-7 space-y-4">
-            <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-red-50 text-red-600 border border-red-200">
-              Merchandise F1 Fanmade • Indonesia
-            </span>
-            <h1 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
-              Koleksi Kaos &amp; Aksesori Balap untuk Penggemar Formula 1.
-            </h1>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl">
-              Temukan Kaos T-Shirt KA12, gantungan kunci akrilik pembalap, driver card keychain, photocard holder, hingga sticker pack. Melayani pengiriman ke seluruh Indonesia dan luar negeri.
-            </p>
-            <div class="pt-2 flex flex-wrap items-center gap-3">
-              <a
-                href="#katalog-k1"
-                class="px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition"
-              >
-                Lihat Katalog Produk
-              </a>
-              <button
-                type="button"
-                onclick="bukaQuickView('tee-ka12')"
-                class="px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold transition cursor-pointer"
-              >
-                Cek Kaos T-Shirt KA12
-              </button>
-            </div>
-          </div>
-
-          <div class="md:col-span-5">
-            <div class="rounded-xl border border-slate-200 bg-slate-100 p-4">
-              <div id="hero-svg-k1" class="w-full h-56 sm:h-64 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden"></div>
-              <div class="mt-3 flex items-center justify-between text-xs text-slate-600">
-                <span>Featured: <strong>Kaos T-Shirt KA12</strong></span>
-                <span class="font-semibold text-slate-900">Rp 130.000</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bar Kategori -->
-      <div id="kategori-k1" class="max-w-6xl mx-auto px-4 pt-10">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="font-heading text-lg font-bold text-slate-900">Kategori Koleksi</h2>
-          <span class="text-xs text-slate-500">Pilih kategori untuk menyaring</span>
-        </div>
-        <div id="k1-category-pills" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <!-- Grid Produk 4 Kolom -->
-      <div id="katalog-k1" class="max-w-6xl mx-auto px-4 py-8">
-        <div class="flex items-center justify-between mb-5">
-          <h2 class="font-heading text-xl font-bold text-slate-900">Katalog Produk</h2>
-          <span id="k1-count" class="text-xs text-slate-500"></span>
-        </div>
-        <div id="k1-product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-      </div>
-
-      <!-- Info Pengiriman & Marketplace -->
-      <div id="info-k1" class="max-w-6xl mx-auto px-4 pb-12">
-        <div class="rounded-xl bg-white border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-          <div>
-            <h3 class="font-heading font-bold text-slate-900">Dikirim dari Indonesia</h3>
-            <p class="text-slate-600 mt-1 text-xs leading-relaxed">Pesanan dikemas rapi dengan bubble mailer / kardus pelindung agar akrilik dan kaos aman sampai tujuan.</p>
-          </div>
-          <div>
-            <h3 class="font-heading font-bold text-slate-900">Worldwide Shipping</h3>
-            <p class="text-slate-600 mt-1 text-xs leading-relaxed">Tersedia opsi pengiriman internasional untuk pembeli di luar Indonesia.</p>
-          </div>
-          <div>
-            <h3 class="font-heading font-bold text-slate-900">Kanal Resmi</h3>
-            <p class="text-slate-600 mt-1 text-xs leading-relaxed">Update katalog &amp; batch terbaru melalui Instagram <strong>@wanefwan.store</strong> dan etalase Shopee.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- KONSEP 2: FOKUS PRODUK UNGGULAN / DROP TERBARU (KAOS T-SHIRT KA12)  -->
-    <!-- =================================================================== -->
-    <section id="view-konsep2" class="konsep-section hidden">
-      <div class="max-w-6xl mx-auto px-4 py-8 sm:py-12 space-y-12">
-        <!-- Split Hero untuk Produk Utama -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Kolom Kiri: Visual Produk Utama -->
-          <div class="lg:col-span-6 space-y-3">
-            <div id="k2-main-preview" class="w-full h-72 sm:h-96 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center p-6"></div>
-            <div class="grid grid-cols-3 gap-3 text-center text-xs">
-              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div class="font-semibold text-slate-800">Bahan Katun</div>
-                <div class="text-slate-500 mt-0.5">Cotton Combed 24s</div>
-              </div>
-              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div class="font-semibold text-slate-800">Sablon</div>
-                <div class="text-slate-500 mt-0.5">Plastisol / DTF Rapi</div>
-              </div>
-              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div class="font-semibold text-slate-800">Pengiriman</div>
-                <div class="text-slate-500 mt-0.5">ID &amp; Worldwide</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Kolom Kanan: Info Detail, Size & Beli -->
-          <div class="lg:col-span-6 space-y-5">
-            <div class="space-y-2">
-              <div class="flex items-center gap-2 text-xs">
-                <span class="px-2.5 py-0.5 rounded bg-red-600 text-white font-semibold">Drop Terbaru</span>
-                <span class="text-slate-500">Kategori: Apparel &amp; Tees</span>
-              </div>
-              <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
-                Kaos T-Shirt KA12 — Fanmade F1 Edition
-              </h1>
-              <div class="text-xl font-heading font-bold text-red-600">
-                Rp 130.000
-              </div>
-            </div>
-
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Kaos grafis bertema nomor balap #12 yang dirancang oleh Wanefwan. Cocok dipakai saat nonton bareng akhir pekan balap maupun aktivitas harian.
-            </p>
-
-            <!-- Pilih Ukuran -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold text-slate-800">Pilih Ukuran:</span>
-                <span class="text-slate-500">Toleransi jahitan 1–2 cm</span>
-              </div>
-              <div id="k2-size-buttons" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <!-- Tabel Size Chart Ringkas -->
-            <div class="rounded-xl border border-slate-200 overflow-hidden text-xs">
-              <div class="bg-slate-100 px-3.5 py-2 font-semibold text-slate-700 border-b border-slate-200">
-                Panduan Ukuran (Lebar x Panjang dalam cm)
-              </div>
-              <div class="grid grid-cols-5 divide-x divide-slate-200 bg-white text-center">
-                <div class="p-2"><div class="font-bold">S</div><div class="text-slate-500 mt-0.5">48 x 68</div></div>
-                <div class="p-2"><div class="font-bold">M</div><div class="text-slate-500 mt-0.5">50 x 70</div></div>
-                <div class="p-2"><div class="font-bold">L</div><div class="text-slate-500 mt-0.5">53 x 73</div></div>
-                <div class="p-2"><div class="font-bold">XL</div><div class="text-slate-500 mt-0.5">56 x 75</div></div>
-                <div class="p-2"><div class="font-bold">XXL</div><div class="text-slate-500 mt-0.5">59 x 77</div></div>
-              </div>
-            </div>
-
-            <div class="pt-1 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onclick="tambahKa12DariKonsep2()"
-                class="flex-1 min-w-[180px] py-3 px-5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer"
-              >
-                Tambah ke Keranjang
-              </button>
-              <button
-                type="button"
-                onclick="bukaQuickView('tee-ka12')"
-                class="py-3 px-4 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium transition cursor-pointer"
-              >
-                Cek Detail
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Produk Lainnya / Pelengkap -->
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="font-heading text-xl font-bold text-slate-900">Aksesori &amp; Merch Lainnya</h2>
-            <button type="button" onclick="gantiKonsep('konsep3')" class="text-xs font-semibold text-red-600 hover:underline cursor-pointer">
-              Buka Semua di Katalog →
-            </button>
-          </div>
-          <div id="k2-related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- KONSEP 3: KATALOG & FILTER CEPAT (SIDEBAR FILTER + DAFTAR PRODUK)   -->
-    <!-- =================================================================== -->
-    <section id="view-konsep3" class="konsep-section hidden">
-      <div class="max-w-6xl mx-auto px-4 py-8">
-        <div class="mb-6">
-          <h1 class="font-heading text-2xl font-bold text-slate-900">Katalog Lengkap Wanefwan</h1>
-          <p class="text-sm text-slate-600 mt-1">Gunakan filter di samping untuk mencari kategori merch atau rentang harga yang sesuai.</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Sidebar Filter -->
-          <aside class="lg:col-span-3 bg-white rounded-xl border border-slate-200 p-4 space-y-5">
-            <div>
-              <label for="k3-search" class="block text-xs font-semibold text-slate-800 mb-1.5">Cari Produk</label>
-              <input
-                id="k3-search"
-                type="text"
-                oninput="renderKonsep3()"
-                placeholder="Ketik nama barang..."
-                class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900"
-              />
-            </div>
-
-            <div>
-              <div class="text-xs font-semibold text-slate-800 mb-2">Kategori</div>
-              <div id="k3-category-list" class="space-y-1.5 text-xs"></div>
-            </div>
-
-            <div>
-              <label for="k3-price-filter" class="block text-xs font-semibold text-slate-800 mb-1.5">Batas Harga</label>
-              <select
-                id="k3-price-filter"
-                onchange="renderKonsep3()"
-                class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-slate-900"
-              >
-                <option value="all">Semua Harga</option>
-                <option value="under25">Di bawah Rp 25.000</option>
-                <option value="25to60">Rp 25.000 – Rp 60.000</option>
-                <option value="above60">Di atas Rp 60.000</option>
-              </select>
-            </div>
-
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900 leading-[1.1] tracking-tight">
+            Apparel &amp; Aksesori Balap untuk Penggemar Formula 1.
+          </h1>
+          <p class="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-xl">
+            Fokus pada pilihan item siap pakai yang simpel dan rapi—mulai dari Kaos T-Shirt KA12, hoodie paddock, gantungan kunci akrilik, hingga pesanan custom nama &amp; nomor favoritmu.
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onclick="resetFilterKonsep3()"
-              class="w-full py-2 px-3 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              onclick="bukaKatalogDariNav()"
+              class="px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition cursor-pointer"
             >
-              Reset Filter
+              Belanja Katalog Item
             </button>
-          </aside>
+            <button
+              type="button"
+              onclick="pindahView('custom')"
+              class="px-6 py-3 rounded-xl bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-300 text-sm font-semibold transition cursor-pointer"
+            >
+              Buat Produk Custom
+            </button>
+          </div>
+          <!-- Trust points singkat -->
+          <div class="pt-3 grid grid-cols-3 gap-4 border-t border-zinc-100 text-xs text-zinc-600">
+            <div><strong class="text-zinc-900 block font-display text-sm">4.9 / 5.0</strong>Rating Pembeli</div>
+            <div><strong class="text-zinc-900 block font-display text-sm">ID &amp; Global</strong>Pengiriman Aman</div>
+            <div><strong class="text-zinc-900 block font-display text-sm">Custom Ready</strong>Nama &amp; Nomor</div>
+          </div>
+        </div>
 
-          <!-- Daftar Produk Padat -->
-          <div class="lg:col-span-9 space-y-4">
-            <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span id="k3-result-info" class="text-slate-600">Menampilkan semua produk</span>
-              <div class="flex items-center gap-2">
-                <label for="k3-sort" class="text-slate-500">Urutkan:</label>
-                <select
-                  id="k3-sort"
-                  onchange="renderKonsep3()"
-                  class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-800"
-                >
-                  <option value="default">Terbaru</option>
-                  <option value="price-asc">Harga Terendah</option>
-                  <option value="price-desc">Harga Tertinggi</option>
-                </select>
+        <div class="lg:col-span-5 bg-zinc-100 border-t lg:border-t-0 lg:border-l border-zinc-200 p-6 sm:p-8 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-zinc-500">
+            <span class="font-semibold uppercase tracking-wider">Featured Item</span>
+            <span>Ready Stock</span>
+          </div>
+          <div id="hero-featured-svg" class="my-6 flex items-center justify-center"></div>
+          <div class="bg-white rounded-xl border border-zinc-200 p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-display font-bold text-base text-zinc-900">Kaos T-Shirt KA12</div>
+              <div class="text-xs text-zinc-500 mt-0.5 flex items-center gap-1">
+                <span class="text-amber-500">★ 4.9</span>
+                <span>(124 ulasan)</span>
               </div>
             </div>
-
-            <div id="k3-product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+            <button
+              type="button"
+              onclick="bukaModalProduk('tee-ka12')"
+              class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold cursor-pointer shrink-0"
+            >
+              Rp 130.000
+            </button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- =================================================================== -->
-    <!-- KONSEP 4: LOOKBOOK / EDITORIAL RINGAN                               -->
-    <!-- =================================================================== -->
-    <section id="view-konsep4" class="konsep-section hidden bg-white">
-      <div class="max-w-5xl mx-auto px-4 py-10 sm:py-14 space-y-14">
-        <!-- Intro Editorial Ringan -->
-        <div class="max-w-2xl space-y-3">
-          <div class="text-xs font-semibold uppercase tracking-wider text-red-600">
-            Lookbook &amp; Cerita Koleksi
+      <!-- TOP TEAM SECTION (Klik untuk memfilter item) -->
+      <div id="section-top-team" class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-zinc-900">Top Team &amp; Koleksi</h2>
+            <p class="text-xs sm:text-sm text-zinc-600 mt-0.5">Pilih tim atau tema favorit untuk menyaring katalog item di bawah.</p>
           </div>
-          <h1 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
-            Dari Sesama Penggemar Balap, untuk Koleksi Harian.
-          </h1>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Wanefwan bermula dari kecintaan terhadap dunia Formula 1—membuat ilustrasi pembalap, nomor start, dan aksesori kecil yang mudah dibawa ke mana saja. Diproduksi di Indonesia dan dikirim ke penggemar balap di berbagai negara.
+          <button
+            type="button"
+            onclick="filterBerdasarkanTeam('Semua')"
+            class="text-xs font-semibold text-red-600 hover:underline cursor-pointer"
+          >
+            Tampilkan Semua Tim
+          </button>
+        </div>
+
+        <div id="grid-top-team" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+      </div>
+
+      <!-- TOP SELLER / KATALOG PER ITEM -->
+      <div id="section-katalog-item" class="space-y-5 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-zinc-900">Top Seller &amp; Katalog Per Item</h2>
+            <p id="label-filter-aktif" class="text-xs sm:text-sm text-zinc-600 mt-0.5">Menampilkan semua item populer dari Wanefwan.</p>
+          </div>
+
+          <!-- Filter Kategori Sederhana -->
+          <div id="filter-kategori-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="grid-produk-utama" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+
+      <!-- Banner Promo Custom Singkat -->
+      <div class="bg-zinc-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-xl">
+          <span class="text-xs font-semibold uppercase tracking-wider text-red-400">Layanan Kustomisasi</span>
+          <h3 class="font-display text-2xl font-bold">Ingin Kaos atau Lanyard dengan Nama &amp; Nomor Sendiri?</h3>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            Gunakan form produk custom kami untuk menentukan nama punggung, nomor favorit, pilihan warna dasar/aksen, serta catatan desain tambahan.
           </p>
         </div>
+        <button
+          type="button"
+          onclick="pindahView('custom')"
+          class="px-5 py-3 rounded-xl bg-white text-zinc-900 hover:bg-zinc-100 text-sm font-semibold shrink-0 cursor-pointer"
+        >
+          Buka Form Custom Order →
+        </button>
+      </div>
 
-        <!-- 2 Blok Lookbook Besar -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="space-y-3">
-            <div id="k4-lookbook-1" class="w-full h-80 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center p-6"></div>
-            <div class="flex items-center justify-between pt-1">
-              <div>
-                <h2 class="font-heading font-bold text-lg text-slate-900">01. Apparel &amp; Kaos KA12</h2>
-                <p class="text-xs text-slate-600 mt-0.5">Potongan kasual untuk nonton bareng race weekend atau hangout.</p>
-              </div>
-              <button
-                type="button"
-                onclick="bukaQuickView('tee-ka12')"
-                class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 shrink-0 cursor-pointer"
-              >
-                Cek Detail
-              </button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: FULL PRODUCT DETAIL PAGE                                    -->
+    <!-- =================================================================== -->
+    <section id="view-detail-produk" class="view-section hidden space-y-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-zinc-500">
+        <button type="button" onclick="pindahView('beranda')" class="hover:text-zinc-900 cursor-pointer">Beranda</button>
+        <span>/</span>
+        <button type="button" onclick="bukaKatalogDariNav()" class="hover:text-zinc-900 cursor-pointer">Katalog Item</button>
+        <span>/</span>
+        <span id="pdp-breadcrumb-nama" class="text-zinc-900 font-semibold">Detail Produk</span>
+      </nav>
+
+      <!-- Konten Utama Detail Produk -->
+      <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Galeri / Visual Produk -->
+        <div class="lg:col-span-6 space-y-3">
+          <div id="pdp-gambar-utama" class="w-full h-80 sm:h-96 bg-zinc-100 border border-zinc-200 rounded-xl flex items-center justify-center p-6"></div>
+          <div class="grid grid-cols-3 gap-3 text-center text-[11px] text-zinc-600">
+            <div class="p-2.5 rounded-lg bg-zinc-50 border border-zinc-200">
+              <strong class="block text-zinc-900">Tampak Depan</strong>
+              Ilustrasi Placeholder
             </div>
-          </div>
-
-          <div class="space-y-3">
-            <div id="k4-lookbook-2" class="w-full h-80 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center p-6"></div>
-            <div class="flex items-center justify-between pt-1">
-              <div>
-                <h2 class="font-heading font-bold text-lg text-slate-900">02. Acrylic Keychain &amp; Driver Card</h2>
-                <p class="text-xs text-slate-600 mt-0.5">Gantungan kunci akrilik, photocard holder, dan sticker pack fanmade.</p>
-              </div>
-              <button
-                type="button"
-                onclick="gantiKonsep('konsep3')"
-                class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-800 text-xs font-semibold hover:bg-slate-50 shrink-0 cursor-pointer"
-              >
-                Lihat Koleksi
-              </button>
+            <div class="p-2.5 rounded-lg bg-zinc-50 border border-zinc-200">
+              <strong class="block text-zinc-900">Detail Bahan</strong>
+              Kualitas Produksi Lokal
+            </div>
+            <div class="p-2.5 rounded-lg bg-zinc-50 border border-zinc-200">
+              <strong class="block text-zinc-900">Packaging</strong>
+              Bubble Mailer / Box
             </div>
           </div>
         </div>
 
-        <!-- Produk Pilihan di Halaman Lookbook -->
-        <div class="border-t border-slate-200 pt-10 space-y-5">
-          <h2 class="font-heading text-xl font-bold text-slate-900">Produk dalam Lookbook Ini</h2>
-          <div id="k4-featured-list" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+        <!-- Informasi Lengkap & Pembelian -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs">
+              <span id="pdp-team-badge" class="px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-700 font-semibold border border-zinc-200"></span>
+              <span id="pdp-kategori" class="text-zinc-500"></span>
+            </div>
+            <h1 id="pdp-nama" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900"></h1>
+            <div class="flex items-center gap-3 text-sm">
+              <span id="pdp-rating" class="font-semibold text-amber-500"></span>
+              <span class="text-zinc-300">|</span>
+              <span id="pdp-stok" class="text-emerald-700 font-medium text-xs"></span>
+            </div>
+            <div id="pdp-harga" class="font-display text-2xl font-bold text-red-600 pt-1"></div>
+          </div>
+
+          <p id="pdp-deskripsi" class="text-sm text-zinc-600 leading-relaxed"></p>
+
+          <!-- Pilihan Ukuran (muncul bila pakai ukuran) -->
+          <div id="pdp-size-section" class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-zinc-900">Pilih Ukuran</span>
+              <span class="text-zinc-500">Toleransi jahitan 1–2 cm</span>
+            </div>
+            <div id="pdp-size-buttons" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Jumlah & Tombol Aksi -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <div class="inline-flex items-center border border-zinc-300 rounded-xl bg-white">
+              <button type="button" onclick="ubahQtyPDP(-1)" class="px-3 py-2.5 text-sm font-bold text-zinc-700 hover:bg-zinc-100 rounded-l-xl cursor-pointer">-</button>
+              <span id="pdp-qty" class="w-10 text-center text-sm font-semibold">1</span>
+              <button type="button" onclick="ubahQtyPDP(1)" class="px-3 py-2.5 text-sm font-bold text-zinc-700 hover:bg-zinc-100 rounded-r-xl cursor-pointer">+</button>
+            </div>
+            <button
+              id="pdp-btn-tambah"
+              type="button"
+              class="flex-1 min-w-[200px] py-3 px-5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold cursor-pointer"
+            >
+              Tambah ke Keranjang
+            </button>
+          </div>
+
+          <!-- Spesifikasi Produk -->
+          <div class="pt-4 border-t border-zinc-200 space-y-2">
+            <h3 class="font-display font-bold text-sm text-zinc-900">Spesifikasi Item</h3>
+            <ul id="pdp-spesifikasi" class="text-xs sm:text-sm text-zinc-600 list-disc pl-5 space-y-1"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Size Chart & Ringkasan Ulasan -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-2xl p-6 space-y-3">
+          <h3 class="font-display font-bold text-lg text-zinc-900">Panduan Ukuran Apparel (cm)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-zinc-100 text-zinc-700 border-b border-zinc-200">
+                  <th class="py-2.5 px-3 font-semibold">Ukuran</th>
+                  <th class="py-2.5 px-3 font-semibold">Lebar Dada</th>
+                  <th class="py-2.5 px-3 font-semibold">Panjang Baju</th>
+                  <th class="py-2.5 px-3 font-semibold">Rekomendasi BB</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200">
+                <tr><td class="py-2 px-3 font-semibold">S</td><td class="py-2 px-3">48 cm</td><td class="py-2 px-3">68 cm</td><td class="py-2 px-3">45–55 kg</td></tr>
+                <tr><td class="py-2 px-3 font-semibold">M</td><td class="py-2 px-3">50 cm</td><td class="py-2 px-3">70 cm</td><td class="py-2 px-3">56–65 kg</td></tr>
+                <tr><td class="py-2 px-3 font-semibold">L</td><td class="py-2 px-3">53 cm</td><td class="py-2 px-3">73 cm</td><td class="py-2 px-3">66–75 kg</td></tr>
+                <tr><td class="py-2 px-3 font-semibold">XL</td><td class="py-2 px-3">56 cm</td><td class="py-2 px-3">75 cm</td><td class="py-2 px-3">76–85 kg</td></tr>
+                <tr><td class="py-2 px-3 font-semibold">XXL</td><td class="py-2 px-3">59 cm</td><td class="py-2 px-3">77 cm</td><td class="py-2 px-3">&gt; 85 kg</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- Kanal Komunitas & Kontak -->
-        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div class="space-y-1.5 max-w-lg">
-            <h3 class="font-heading text-lg font-bold text-slate-900">Ikuti Update Batch &amp; Komunitas</h3>
-            <p class="text-xs sm:text-sm text-slate-600">
-              Pantau jadwal pre-order, restock gantungan kunci, dan diskusi akhir pekan balap melalui kanal resmi Wanefwan.
-            </p>
+        <div class="lg:col-span-5 bg-white border border-zinc-200 rounded-2xl p-6 space-y-4">
+          <h3 class="font-display font-bold text-lg text-zinc-900">Ringkasan Ulasan Pembeli</h3>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <strong class="text-zinc-900">Dimas P.</strong>
+                <span class="text-amber-500">★★★★★</span>
+              </div>
+              <p class="text-zinc-600">"Bahannya adem dan sablonannya rapi banget buat dipakai nonton bareng akhir pekan."</p>
+            </div>
+            <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <strong class="text-zinc-900">Nadia R.</strong>
+                <span class="text-amber-500">★★★★★</span>
+              </div>
+              <p class="text-zinc-600">"Pengemasan aman pakai bubble mailer, akrilik nggak ada lecet sama sekali."</p>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2.5 shrink-0">
-            <button
-              type="button"
-              onclick="tampilkanPesan('Simulasi membuka Instagram @wanefwan.store')"
-              class="px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-100 cursor-pointer"
-            >
-              Instagram @wanefwan.store
-            </button>
-            <button
-              type="button"
-              onclick="tampilkanPesan('Simulasi membuka etalase Shopee Wanefwan')"
-              class="px-4 py-2.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700 cursor-pointer"
-            >
-              Shopee Store
-            </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: FLOW PRODUK CUSTOM                                          -->
+    <!-- =================================================================== -->
+    <section id="view-custom" class="view-section hidden space-y-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-red-600">Alur Kustomisasi</span>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 mt-1">Pesan Produk Custom Wanefwan</h1>
+        <p class="text-sm text-zinc-600 mt-1">Isi detail kustomisasi di bawah. Ringkasan pratinjau di samping akan diperbarui secara otomatis.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Form Custom Field -->
+        <form onsubmit="submitPesananCustom(event)" class="lg:col-span-7 bg-white border border-zinc-200 rounded-2xl p-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="custom-item" class="block text-xs font-semibold text-zinc-800 mb-1.5">Pilih Item Dasar</label>
+              <select id="custom-item" onchange="updatePreviewCustom()" class="w-full px-3 py-2.5 text-sm border border-zinc-300 rounded-xl bg-white focus:outline-none focus:border-zinc-900">
+                <option value="Custom Racing Tee" data-harga="155000">Custom Racing Tee (Rp 155.000)</option>
+                <option value="Custom Paddock Hoodie" data-harga="295000">Custom Paddock Hoodie (Rp 295.000)</option>
+                <option value="Custom Driver Card Keychain" data-harga="35000">Custom Driver Card Keychain (Rp 35.000)</option>
+              </select>
+            </div>
+            <div>
+              <label for="custom-size" class="block text-xs font-semibold text-zinc-800 mb-1.5">Ukuran (jika Apparel)</label>
+              <select id="custom-size" onchange="updatePreviewCustom()" class="w-full px-3 py-2.5 text-sm border border-zinc-300 rounded-xl bg-white focus:outline-none focus:border-zinc-900">
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L" selected>L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="custom-nama" class="block text-xs font-semibold text-zinc-800 mb-1.5">Nama di Punggung / Dada *</label>
+              <input
+                id="custom-nama"
+                type="text"
+                maxlength="18"
+                oninput="updatePreviewCustom()"
+                placeholder="Contoh: CITRA"
+                value="CITRA"
+                required
+                class="w-full px-3 py-2.5 text-sm border border-zinc-300 rounded-xl focus:outline-none focus:border-zinc-900 uppercase"
+              />
+            </div>
+            <div>
+              <label for="custom-nomor" class="block text-xs font-semibold text-zinc-800 mb-1.5">Nomor Favorit *</label>
+              <input
+                id="custom-nomor"
+                type="text"
+                maxlength="3"
+                oninput="updatePreviewCustom()"
+                placeholder="Contoh: 16"
+                value="16"
+                required
+                class="w-full px-3 py-2.5 text-sm border border-zinc-300 rounded-xl focus:outline-none focus:border-zinc-900"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="custom-warna-dasar" class="block text-xs font-semibold text-zinc-800 mb-1.5">Warna Dasar</label>
+              <select id="custom-warna-dasar" onchange="updatePreviewCustom()" class="w-full px-3 py-2.5 text-sm border border-zinc-300 rounded-xl bg-white focus:outline-none focus:border-zinc-900">
+                <option value="#18181b|Hitam Charcoal">Hitam Charcoal</option>
+                <option value="#ffffff|Putih Broken White">Putih Broken White</option>
+                <option value="#991b1b|Merah Crimson">Merah Crimson</option>
+                <option value="#1e3a8a|Biru Navy">Biru Navy</option>
+              </select>
+            </div>
+            <div>
+              <label for="custom-warna-aksen" class="block text-xs font-semibold text-zinc-800 mb-1.5">Warna Aksen / Sablon</label>
+              <select id="custom-warna-aksen" onchange="updatePreviewCustom()" class="w-full px-3 py-2.5 text-sm border border-zinc-300 rounded-xl bg-white focus:outline-none focus:border-zinc-900">
+                <option value="#dc2626|Merah Racing">Merah Racing</option>
+                <option value="#ffffff|Putih Bersih">Putih Bersih</option>
+                <option value="#f59e0b|Kuning Emas">Kuning Emas</option>
+                <option value="#10b981|Hijau Teal">Hijau Teal</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="custom-catatan" class="block text-xs font-semibold text-zinc-800 mb-1.5">Catatan Kustomisasi Tambahan</label>
+            <textarea
+              id="custom-catatan"
+              rows="3"
+              oninput="updatePreviewCustom()"
+              placeholder="Contoh: posisi nama kecil di dada kiri, nomor besar di punggung, atau request referensi warna..."
+              class="w-full px-3 py-2.5 text-sm border border-zinc-300 rounded-xl focus:outline-none focus:border-zinc-900"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition cursor-pointer"
+          >
+            Tambah Pesanan Custom ke Keranjang
+          </button>
+        </form>
+
+        <!-- Live Preview Summary Card -->
+        <div class="lg:col-span-5 bg-white border border-zinc-200 rounded-2xl p-6 space-y-5 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-lg text-zinc-900">Pratinjau Pesanan</h2>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-zinc-100 text-zinc-600">Live Preview</span>
+          </div>
+
+          <!-- Visual Kartu Preview Kaos/Nomor -->
+          <div id="custom-preview-box" class="rounded-xl border border-zinc-200 h-56 flex flex-col items-center justify-center text-center p-4 transition-colors">
+            <div id="preview-label-nama" class="font-display font-bold tracking-[0.18em] text-lg uppercase">CITRA</div>
+            <div id="preview-label-nomor" class="font-display font-bold italic text-7xl leading-none mt-1">16</div>
+            <div class="text-[10px] uppercase tracking-widest mt-3 opacity-70">Wanefwan Custom Edition</div>
+          </div>
+
+          <!-- Ringkasan Isian -->
+          <div class="space-y-2 text-xs border-t border-zinc-200 pt-4">
+            <div class="flex justify-between"><span class="text-zinc-500">Item Dasar</span><strong id="sum-item" class="text-zinc-900 text-right"></strong></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Ukuran</span><strong id="sum-size" class="text-zinc-900"></strong></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Warna Dasar</span><strong id="sum-warna-dasar" class="text-zinc-900"></strong></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Warna Aksen</span><strong id="sum-warna-aksen" class="text-zinc-900"></strong></div>
+            <div class="flex justify-between gap-4"><span class="text-zinc-500 shrink-0">Catatan</span><span id="sum-catatan" class="text-zinc-700 text-right"></span></div>
+            <div class="flex justify-between pt-3 border-t border-zinc-200 text-sm">
+              <span class="font-semibold text-zinc-800">Estimasi Harga</span>
+              <strong id="sum-harga" class="font-display font-bold text-red-600"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: MOCKUP DASHBOARD ADMIN / TOKO                               -->
+    <!-- =================================================================== -->
+    <section id="view-dashboard" class="view-section hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Preview Admin</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900">Mockup Dashboard Toko</h1>
+        </div>
+        <span class="px-3 py-1 rounded-lg bg-zinc-100 border border-zinc-200 text-xs font-medium text-zinc-600">
+          Periode: Desember 2026 (Data Dummy)
+        </span>
+      </div>
+
+      <!-- 4 Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-zinc-200 rounded-2xl p-5">
+          <div class="text-xs font-medium text-zinc-500">Total Pesanan</div>
+          <div class="font-display text-2xl font-bold text-zinc-900 mt-1">148</div>
+          <div class="text-[11px] text-emerald-700 font-medium mt-1">+12% dari bulan lalu</div>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-2xl p-5">
+          <div class="text-xs font-medium text-zinc-500">Pendapatan Bulan Ini</div>
+          <div class="font-display text-2xl font-bold text-zinc-900 mt-1">Rp 14.850.000</div>
+          <div class="text-[11px] text-emerald-700 font-medium mt-1">Target bulanan tercapai 82%</div>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-2xl p-5">
+          <div class="text-xs font-medium text-zinc-500">Item Terlaris</div>
+          <div class="font-display text-lg font-bold text-zinc-900 mt-1 truncate">Kaos T-Shirt KA12</div>
+          <div class="text-[11px] text-zinc-500 mt-1">54 pcs terjual</div>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-2xl p-5">
+          <div class="text-xs font-medium text-zinc-500">Antrian Custom</div>
+          <div class="font-display text-2xl font-bold text-red-600 mt-1">9</div>
+          <div class="text-[11px] text-zinc-500 mt-1">Perlu konfirmasi desain / cetak</div>
+        </div>
+      </div>
+
+      <!-- Tabel Pesanan Terbaru & Stok Produk -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bg-white border border-zinc-200 rounded-2xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-zinc-200 flex items-center justify-between">
+            <h2 class="font-display font-bold text-base text-zinc-900">Pesanan Terbaru</h2>
+            <span class="text-xs text-zinc-500">Termasuk detail custom</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-zinc-50 text-zinc-600 border-b border-zinc-200">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">ID Order</th>
+                  <th class="py-3 px-4 font-semibold">Pembeli</th>
+                  <th class="py-3 px-4 font-semibold">Item &amp; Detail</th>
+                  <th class="py-3 px-4 font-semibold">Total</th>
+                  <th class="py-3 px-4 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200">
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900">#WF-2041</td>
+                  <td class="py-3 px-4">Raka Pratama</td>
+                  <td class="py-3 px-4">Custom Racing Tee (L) <span class="block text-[11px] text-zinc-500">Nama: RAKA • No: #44</span></td>
+                  <td class="py-3 px-4 font-semibold">Rp 155.000</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold">Antrian Custom</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900">#WF-2040</td>
+                  <td class="py-3 px-4">Salsa Amelia</td>
+                  <td class="py-3 px-4">Kaos T-Shirt KA12 (M)</td>
+                  <td class="py-3 px-4 font-semibold">Rp 130.000</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-semibold">Dikirim</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900">#WF-2039</td>
+                  <td class="py-3 px-4">Budi Santoso</td>
+                  <td class="py-3 px-4">Driver Card Keychain (x2)</td>
+                  <td class="py-3 px-4 font-semibold">Rp 50.000</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Selesai</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900">#WF-2038</td>
+                  <td class="py-3 px-4">Alif Hidayat</td>
+                  <td class="py-3 px-4">Custom Paddock Hoodie (XL) <span class="block text-[11px] text-zinc-500">Nama: ALIF • No: #16</span></td>
+                  <td class="py-3 px-4 font-semibold">Rp 295.000</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200 font-semibold">Proses Cetak</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Ringkasan Stok Produk -->
+        <div class="lg:col-span-4 bg-white border border-zinc-200 rounded-2xl p-5 space-y-4">
+          <h2 class="font-display font-bold text-base text-zinc-900">Ringkasan Stok Item</h2>
+          <div class="space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <div><strong class="text-zinc-900 block">Kaos T-Shirt KA12</strong><span class="text-zinc-500">Sisa 18 pcs</span></div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">Aman</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div><strong class="text-zinc-900 block">Paddock Graphic Hoodie</strong><span class="text-zinc-500">Sisa 5 pcs</span></div>
+              <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold">Menipis</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div><strong class="text-zinc-900 block">Acrylic Keychain 2-Sisi</strong><span class="text-zinc-500">Sisa 42 pcs</span></div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">Aman</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div><strong class="text-zinc-900 block">Photocard Holder F1</strong><span class="text-zinc-500">Sisa 3 pcs</span></div>
+              <span class="px-2 py-0.5 rounded bg-red-50 text-red-700 font-semibold">Restock</span>
+            </div>
           </div>
         </div>
       </div>
@@ -481,61 +716,108 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER SEDERHANA                                                      -->
+  <!-- 8. FOOTER 3 KOLOM                                                     -->
   <!-- ===================================================================== -->
-  <footer class="bg-white border-t border-slate-200 mt-auto">
-    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-      <div>
-        <strong class="text-slate-700">Wanefwan Store</strong> — Fanmade F1 Merchandise • Berbasis di Indonesia (Worldwide Shipping).
+  <footer class="bg-white border-t border-zinc-200 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <!-- Kolom 1: Tentang Wanefwan & Instagram -->
+      <div class="space-y-3">
+        <div class="font-display font-bold text-xl text-zinc-900">
+          WANEFWAN<span class="text-red-600">.</span>
+        </div>
+        <p class="text-xs text-zinc-600 leading-relaxed max-w-xs">
+          Toko merchandise &amp; apparel balap fanmade independen dari Indonesia. Fokus pada item siap pakai dan pesanan custom untuk penggemar Formula 1.
+        </p>
+        <div class="pt-1 flex flex-wrap gap-3 text-xs font-semibold text-zinc-800">
+          <a href="#instagram" onclick="tampilkanToast('Simulasi membuka @wanefwan'); return false;" class="hover:text-red-600">Instagram @wanefwan</a>
+          <span class="text-zinc-300">•</span>
+          <a href="#instagram-store" onclick="tampilkanToast('Simulasi membuka @wanefwan.store'); return false;" class="hover:text-red-600">@wanefwan.store</a>
+        </div>
       </div>
-      <div>
-        Karya independen penggemar balap (tidak berafiliasi resmi dengan Formula 1 / FIA).
+
+      <!-- Kolom 2: Navigasi Cepat & Bantuan -->
+      <div class="space-y-3">
+        <h3 class="font-display font-bold text-base text-zinc-900">Navigasi Cepat</h3>
+        <ul class="space-y-2 text-xs text-zinc-600">
+          <li><button type="button" onclick="pindahView('beranda')" class="hover:text-zinc-900 cursor-pointer">Beranda</button></li>
+          <li><button type="button" onclick="bukaKatalogDariNav()" class="hover:text-zinc-900 cursor-pointer">Katalog Item</button></li>
+          <li><button type="button" onclick="pindahView('custom')" class="hover:text-zinc-900 cursor-pointer">Form Custom Order</button></li>
+          <li><button type="button" onclick="pindahView('dashboard')" class="hover:text-zinc-900 cursor-pointer">Mockup Dashboard Admin</button></li>
+        </ul>
       </div>
+
+      <!-- Kolom 3: Info Kontak & Pengiriman -->
+      <div class="space-y-3">
+        <h3 class="font-display font-bold text-base text-zinc-900">Kontak &amp; Pengiriman</h3>
+        <ul class="space-y-2 text-xs text-zinc-600 leading-relaxed">
+          <li><strong>Basis Produksi:</strong> Yogyakarta, Indonesia</li>
+          <li><strong>Pengiriman:</strong> Seluruh Indonesia &amp; Worldwide Shipping</li>
+          <li><strong>Jam Operasional:</strong> Senin–Sabtu, 09.00–17.00 WIB</li>
+          <li><strong>Email:</strong> halo@wanefwan.store (simulasi)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-zinc-100 py-4 px-4 text-center text-[11px] text-zinc-500">
+      © 2026 Wanefwan Store — Prototype Webcommerce (Data Dummy untuk keperluan presentasi internal).
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL QUICK VIEW PRODUK                                               -->
+  <!-- MODAL DETAIL PRODUK (DENGAN HYPERLINK KE HALAMAN DETAIL PENUH)        -->
   <!-- ===================================================================== -->
-  <div id="modal-quickview" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full overflow-hidden shadow-lg">
-      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-        <span id="qv-kategori" class="text-xs font-semibold text-slate-500">Kategori</span>
-        <button type="button" onclick="tutupQuickView()" class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2 py-1 rounded cursor-pointer">
+  <div id="modal-produk" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-900/50 backdrop-blur-[1px]">
+    <div class="bg-white rounded-2xl border border-zinc-200 max-w-2xl w-full overflow-hidden shadow-xl">
+      <div class="px-5 py-3.5 border-b border-zinc-200 flex items-center justify-between">
+        <span id="modal-kategori" class="text-xs font-semibold text-zinc-500 uppercase tracking-wider"></span>
+        <button type="button" onclick="tutupModalProduk()" class="text-xs font-semibold text-zinc-500 hover:text-zinc-900 px-2 py-1 cursor-pointer">
           Tutup ✕
         </button>
       </div>
 
-      <div class="p-5 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+      <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
         <div class="sm:col-span-5">
-          <div id="qv-ilustrasi" class="w-full h-48 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center p-4"></div>
+          <div id="modal-gambar" class="w-full h-52 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center p-4"></div>
         </div>
         <div class="sm:col-span-7 space-y-3">
-          <h3 id="qv-nama" class="font-heading text-lg font-bold text-slate-900"></h3>
-          <div id="qv-harga" class="text-base font-bold text-red-600"></div>
-          <p id="qv-deskripsi" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+          <h3 id="modal-nama" class="font-display text-xl font-bold text-zinc-900 leading-tight"></h3>
+          <div class="flex items-center gap-3 text-xs">
+            <span id="modal-rating" class="font-semibold text-amber-500"></span>
+            <span id="modal-harga" class="font-display font-bold text-lg text-red-600"></span>
+          </div>
+          <p id="modal-deskripsi" class="text-xs sm:text-sm text-zinc-600 leading-relaxed"></p>
 
-          <!-- Pilihan ukuran muncul khusus produk kaos -->
-          <div id="qv-size-wrapper" class="hidden space-y-1.5 pt-1">
-            <label class="block text-xs font-semibold text-slate-700">Pilih Ukuran:</label>
-            <div id="qv-size-options" class="flex gap-1.5"></div>
+          <!-- Pilihan ukuran -->
+          <div id="modal-size-wrap" class="space-y-1.5">
+            <div class="text-xs font-semibold text-zinc-800">Pilih Ukuran:</div>
+            <div id="modal-size-options" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <div class="pt-2 flex gap-2">
+          <!-- Jumlah & Tombol -->
+          <div class="pt-1 flex items-center gap-2">
+            <div class="inline-flex items-center border border-zinc-300 rounded-lg">
+              <button type="button" onclick="ubahQtyModal(-1)" class="px-2.5 py-2 text-xs font-bold hover:bg-zinc-100 cursor-pointer">-</button>
+              <span id="modal-qty" class="w-7 text-center text-xs font-semibold">1</span>
+              <button type="button" onclick="ubahQtyModal(1)" class="px-2.5 py-2 text-xs font-bold hover:bg-zinc-100 cursor-pointer">+</button>
+            </div>
             <button
-              id="qv-btn-tambah"
+              id="modal-btn-tambah"
               type="button"
-              class="flex-1 py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer"
+              class="flex-1 py-2.5 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold cursor-pointer"
             >
               Tambah ke Keranjang
             </button>
-            <button
-              type="button"
-              onclick="tutupQuickView()"
-              class="py-2.5 px-4 rounded-lg border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-50 cursor-pointer"
+          </div>
+
+          <!-- Hyperlink ke Halaman Detail Produk Penuh -->
+          <div class="pt-2 border-t border-zinc-100">
+            <a
+              id="modal-link-detail-penuh"
+              href="#detail-produk"
+              onclick="bukaHalamanDetailDariModal(); return false;"
+              class="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 hover:underline"
             >
-              Batal
-            </button>
+              Lihat Halaman Detail Produk Penuh →
+            </a>
           </div>
         </div>
       </div>
@@ -543,31 +825,31 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- DRAWER KERANJANG SEDERHANA                                            -->
+  <!-- DRAWER KERANJANG                                                      -->
   <!-- ===================================================================== -->
-  <div id="drawer-keranjang" class="fixed inset-0 z-50 hidden justify-end bg-slate-900/50">
-    <div class="bg-white w-full max-w-md h-full border-l border-slate-200 flex flex-col justify-between p-5">
-      <div class="pb-3.5 border-b border-slate-200 flex items-center justify-between">
+  <div id="drawer-keranjang" class="fixed inset-0 z-50 hidden justify-end bg-zinc-900/50 backdrop-blur-[1px]">
+    <div class="bg-white w-full max-w-md h-full border-l border-zinc-200 flex flex-col justify-between p-5">
+      <div class="pb-3.5 border-b border-zinc-200 flex items-center justify-between">
         <div>
-          <h2 class="font-heading text-base font-bold text-slate-900">Keranjang Belanja</h2>
-          <p class="text-xs text-slate-500">Simulasi keranjang pada prototipe</p>
+          <h2 class="font-display text-lg font-bold text-zinc-900">Keranjang Belanja</h2>
+          <p class="text-xs text-zinc-500">Item standar &amp; pesanan custom</p>
         </div>
-        <button type="button" onclick="tutupKeranjang()" class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2 py-1 cursor-pointer">
+        <button type="button" onclick="tutupKeranjang()" class="text-xs font-semibold text-zinc-500 hover:text-zinc-900 px-2 py-1 cursor-pointer">
           Tutup ✕
         </button>
       </div>
 
-      <div id="list-item-keranjang" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+      <div id="list-keranjang" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
 
-      <div class="pt-4 border-t border-slate-200 space-y-3">
+      <div class="pt-4 border-t border-zinc-200 space-y-3">
         <div class="flex items-center justify-between text-sm">
-          <span class="text-slate-600">Total Sementara</span>
-          <span id="total-keranjang" class="font-heading font-bold text-slate-900">Rp 0</span>
+          <span class="text-zinc-600">Subtotal</span>
+          <span id="subtotal-keranjang" class="font-display font-bold text-lg text-zinc-900">Rp 0</span>
         </div>
         <button
           type="button"
-          onclick="simulasiCheckout()"
-          class="w-full py-2.5 px-4 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold cursor-pointer"
+          onclick="checkoutSimulasi()"
+          class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold cursor-pointer"
         >
           Lanjut Checkout (Simulasi)
         </button>
@@ -576,564 +858,690 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- NOTIFIKASI TOAST SEDERHANA                                            -->
+  <!-- TOAST NOTIFIKASI                                                      -->
   <!-- ===================================================================== -->
-  <div id="toast-notif" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-md">
-    <span id="toast-teks"></span>
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden bg-zinc-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg">
+    <span id="toast-msg"></span>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT SEDERHANA & MUDAH DIPAHAMI                                 -->
+  <!-- JAVASCRIPT UTAMA                                                      -->
   <!-- ===================================================================== -->
   <script>
-    // 1. DATA PRODUK WANEFWAN (Dapat dengan mudah ditambah atau diubah)
-    const DATA_PRODUK = [
+    // 1. DATA TOP TEAM (Untuk filter cepat)
+    const TOP_TEAMS = [
+      { id: 'Scuderia Red', nama: 'Scuderia Red', sub: 'Koleksi Merah', warna: '#dc2626' },
+      { id: 'Silver Arrows', nama: 'Silver Arrows', sub: 'Monokrom & Silver', warna: '#52525b' },
+      { id: 'Papaya Crew', nama: 'Papaya Crew', sub: 'Aksen Oranye', warna: '#ea580c' },
+      { id: 'Racing Bulls', nama: 'Racing Bulls', sub: 'Biru Navy', warna: '#1d4ed8' },
+      { id: 'Paddock Edition', nama: 'Paddock Series', sub: 'Universal F1', warna: '#18181b' }
+    ];
+
+    // 2. DATA PRODUK PER ITEM (Bukan per driver)
+    const PRODUK_LIST = [
       {
         id: 'tee-ka12',
         nama: 'Kaos T-Shirt KA12',
-        kategori: 'Apparel & Tees',
+        kategori: 'Apparel',
+        team: 'Scuderia Red',
         harga: 130000,
+        rating: 4.9,
+        ulasan: 124,
+        stok: 'Stok Tersedia (18 pcs)',
         pakaiUkuran: true,
-        tipeIlustrasi: 'kaos',
-        labelGambar: 'KA12 TEE',
-        warnaAksen: '#dc2626',
-        deskripsi: 'Kaos fanmade bertema nomor #12 bahan katun nyaman, cocok dipakai harian maupun saat nonton balap.'
+        tipe: 'kaos',
+        label: 'KA12 TEE',
+        warna: '#dc2626',
+        deskripsi: 'Kaos grafis bertema nomor balap #12 bahan katun adem, potongan reguler yang nyaman untuk harian maupun nonton bareng.',
+        spesifikasi: ['Bahan Cotton Combed 24s lembut', 'Sablon plastisol / DTF awet', 'Unisex reguler fit (S–XXL)']
       },
       {
-        id: 'tee-paddock',
-        nama: 'Kaos Paddock Graphic Tee',
-        kategori: 'Apparel & Tees',
-        harga: 135000,
+        id: 'hoodie-paddock',
+        nama: 'Paddock Graphic Hoodie',
+        kategori: 'Apparel',
+        team: 'Silver Arrows',
+        harga: 285000,
+        rating: 4.8,
+        ulasan: 58,
+        stok: 'Stok Menipis (5 pcs)',
         pakaiUkuran: true,
-        tipeIlustrasi: 'kaos',
-        labelGambar: 'PADDOCK TEE',
-        warnaAksen: '#0f172a',
-        deskripsi: 'Kaos grafis bertema sirkuit dan pit lane dengan potongan reguler yang santai.'
+        tipe: 'hoodie',
+        label: 'PADDOCK',
+        warna: '#27272a',
+        deskripsi: 'Hoodie fleece tebal bernuansa paddock minimalis dengan detail tipografi balap di bagian dada dan lengan.',
+        spesifikasi: ['Cotton Fleece 280 gsm', 'Kantong depan model kangguru', 'Cocok untuk ruangan ber-AC / malam']
       },
       {
-        id: 'ak-driver-2026',
-        nama: 'F1 Driver Acrylic Keychain',
-        kategori: 'Acrylic Keychains',
-        harga: 23500,
+        id: 'ak-driver-card',
+        nama: 'Driver Card Keychain',
+        kategori: 'Keychain',
+        team: 'Paddock Edition',
+        harga: 25000,
+        rating: 4.9,
+        ulasan: 93,
+        stok: 'Stok Tersedia (35 pcs)',
         pakaiUkuran: false,
-        tipeIlustrasi: 'keychain',
-        labelGambar: 'DRIVER KEYCHAIN',
-        warnaAksen: '#2563eb',
-        deskripsi: 'Gantungan kunci akrilik ilustrasi pembalap fanmade dengan ring gantungan kuat.'
+        tipe: 'card',
+        label: 'DRIVER CARD',
+        warna: '#18181b',
+        deskripsi: 'Gantungan kunci akrilik model kartu identitas pembalap yang ringkas dan cocok untuk tas maupun kunci motor.',
+        spesifikasi: ['Akrilik tebal 3 mm', 'Cetak UV bolak-balik', 'Termasuk ring gantungan metal']
       },
       {
         id: 'ak-team-2sisi',
-        nama: 'Team Logo Acrylic Keychain 2-Sisi',
-        kategori: 'Acrylic Keychains',
+        nama: 'Acrylic Keychain 2-Sisi',
+        kategori: 'Keychain',
+        team: 'Papaya Crew',
         harga: 12000,
+        rating: 4.7,
+        ulasan: 76,
+        stok: 'Stok Tersedia (42 pcs)',
         pakaiUkuran: false,
-        tipeIlustrasi: 'keychain',
-        labelGambar: '2-SIDED KEYCHAIN',
-        warnaAksen: '#dc2626',
-        deskripsi: 'Gantungan kunci akrilik cetak bolak-balik (2 sisi) bertema tim balap.'
-      },
-      {
-        id: 'dc-driver-card',
-        nama: 'Custom F1 Driver Card Keychain',
-        kategori: 'Driver Cards',
-        harga: 25000,
-        pakaiUkuran: false,
-        tipeIlustrasi: 'card',
-        labelGambar: 'DRIVER CARD',
-        warnaAksen: '#0f172a',
-        deskripsi: 'Gantungan kunci model kartu identitas pembalap yang ringkas untuk tas atau kunci.'
+        tipe: 'keychain',
+        label: 'KEYCHAIN',
+        warna: '#ea580c',
+        deskripsi: 'Gantungan kunci akrilik cetak 2 sisi bertema warna tim balap dengan potong laser rapi.',
+        spesifikasi: ['Akrilik bening 2 sisi', 'Potongan laser halus', 'Ukuran ±5 cm']
       },
       {
         id: 'pc-holder',
-        nama: 'Acrylic Photocard Holder F1',
-        kategori: 'Photocard Holders',
+        nama: 'Acrylic Photocard Holder',
+        kategori: 'Aksesori',
+        team: 'Scuderia Red',
         harga: 50000,
+        rating: 4.9,
+        ulasan: 41,
+        stok: 'Stok Terbatas (3 pcs)',
         pakaiUkuran: false,
-        tipeIlustrasi: 'card',
-        labelGambar: 'PC HOLDER',
-        warnaAksen: '#dc2626',
-        deskripsi: 'Pelindung photocard / driver card berbahan akrilik bening dengan rantai gantungan.'
+        tipe: 'card',
+        label: 'PC HOLDER',
+        warna: '#dc2626',
+        deskripsi: 'Pelindung photocard / driver card bahan akrilik bening lengkap dengan ball chain untuk digantung.',
+        spesifikasi: ['Muat ukuran photocard standar', 'Akrilik pelindung anti gores ringan', 'Gratis ball chain']
       },
       {
         id: 'sp-sticker-a6',
-        nama: 'F1 Driver Sticker Pack (A6)',
-        kategori: 'Sticker Packs',
+        nama: 'Sticker Pack Racing A6',
+        kategori: 'Stiker',
+        team: 'Racing Bulls',
         harga: 12000,
+        rating: 4.8,
+        ulasan: 112,
+        stok: 'Stok Tersedia (60 lembar)',
         pakaiUkuran: false,
-        tipeIlustrasi: 'sticker',
-        labelGambar: 'STICKER A6',
-        warnaAksen: '#d97706',
-        deskripsi: 'Satu lembar stiker ukuran A6 berisi ilustrasi pembalap & elemen balap fanmade.'
+        tipe: 'sticker',
+        label: 'STICKER A6',
+        warna: '#1d4ed8',
+        deskripsi: 'Satu lembar stiker kiss-cut ukuran A6 tahan air, cocok untuk tempel di laptop, botol minum, atau casing HP.',
+        spesifikasi: ['Bahan vinyl laminasi doff', 'Tahan percikan air', 'Sudah kiss-cut tinggal tempel']
       },
       {
         id: 'ly-lanyard',
-        nama: 'F1 Lanyard Keychain Full Design',
-        kategori: 'Lanyards',
+        nama: 'Lanyard Keychain Full Print',
+        kategori: 'Aksesori',
+        team: 'Racing Bulls',
         harga: 17000,
+        rating: 4.8,
+        ulasan: 64,
+        stok: 'Stok Tersedia (27 pcs)',
         pakaiUkuran: false,
-        tipeIlustrasi: 'lanyard',
-        labelGambar: 'LANYARD',
-        warnaAksen: '#1d4ed8',
-        deskripsi: 'Tali lanyard cetak dua sisi lengkap dengan pengait untuk ID card atau kunci.'
+        tipe: 'lanyard',
+        label: 'LANYARD',
+        warna: '#1d4ed8',
+        deskripsi: 'Tali lanyard desain penuh 2 sisi dengan pengait kuat untuk ID card kantor, kampus, maupun kunci.',
+        spesifikasi: ['Bahan tissue lembut', 'Lebar 2 cm, panjang ±45 cm', 'Cetak sublimasi tidak luntur']
       },
       {
         id: 'tk-tyre',
-        nama: 'F1 Tyre Keychain Edition',
-        kategori: 'Tyre Keychains',
+        nama: 'F1 Tyre Keychain Mini',
+        kategori: 'Keychain',
+        team: 'Silver Arrows',
         harga: 10000,
+        rating: 4.9,
+        ulasan: 88,
+        stok: 'Stok Tersedia (50 pcs)',
         pakaiUkuran: false,
-        tipeIlustrasi: 'tyre',
-        labelGambar: 'TYRE KEYCHAIN',
-        warnaAksen: '#dc2626',
-        deskripsi: 'Gantungan kunci berbentuk ban balap mini dengan garis warna kompon ban.'
+        tipe: 'tyre',
+        label: 'TYRE MINI',
+        warna: '#dc2626',
+        deskripsi: 'Gantungan kunci miniatur ban balap berbahan karet sintetis dengan aksen garis kompon ban.',
+        spesifikasi: ['Bahan karet sintetis lentur', 'Diameter ban ±3,5 cm', 'Ring gantungan anti karat']
       }
     ];
 
-    const DAFTAR_KATEGORI = [
-      'Semua',
-      'Apparel & Tees',
-      'Acrylic Keychains',
-      'Driver Cards',
-      'Photocard Holders',
-      'Sticker Packs',
-      'Lanyards',
-      'Tyre Keychains'
-    ];
+    const KATEGORI_LIST = ['Semua', 'Apparel', 'Keychain', 'Aksesori', 'Stiker'];
+    const UKURAN_LIST = ['S', 'M', 'L', 'XL', 'XXL'];
 
-    const DAFTAR_UKURAN = ['S', 'M', 'L', 'XL', 'XXL'];
-
-    // 2. STATE APLIKASI
-    const appState = {
-      konsepAktif: 'konsep1',
-      kategoriKonsep1: 'Semua',
-      kategoriKonsep3: 'Semua',
-      ukuranTerpilih: 'L',
+    // 3. STATE
+    const state = {
+      viewAktif: 'beranda',
+      teamFilter: 'Semua',
+      kategoriFilter: 'Semua',
+      kataKunci: '',
+      produkModalId: null,
+      ukuranModal: 'L',
+      qtyModal: 1,
+      produkPdpId: 'tee-ka12',
+      ukuranPdp: 'L',
+      qtyPdp: 1,
       keranjang: [
-        { id: 'tee-ka12', ukuran: 'L', jumlah: 1 }
+        { id: 'tee-ka12', nama: 'Kaos T-Shirt KA12', harga: 130000, ukuran: 'L', qty: 1, isCustom: false }
       ]
     };
 
-    // 3. HELPER FORMAT RUPIAH & SVG ILUSTRASI PRODUK BERSIH
-    function formatRupiah(angka) {
-      return 'Rp ' + Number(angka).toLocaleString('id-ID');
+    // 4. HELPER
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
     }
 
-    function buatIlustrasiSVG(produk) {
-      const warna = produk.warnaAksen || '#0f172a';
-      if (produk.tipeIlustrasi === 'kaos') {
+    function buatSVGProduk(item) {
+      const c = item.warna || '#18181b';
+      if (item.tipe === 'kaos' || item.tipe === 'hoodie') {
         return `
           <svg viewBox="0 0 200 160" class="w-36 h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M58 28L80 20C85 28 115 28 120 20L142 28L166 52L148 70L136 58V140H64V58L52 70L34 52L58 28Z" fill="#ffffff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
-            <rect x="78" y="64" width="44" height="22" rx="4" fill="${warna}"/>
-            <text x="100" y="79" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family="sans-serif">${produk.labelGambar}</text>
+            <path d="M58 28L80 20C85 28 115 28 120 20L142 28L166 52L148 70L136 58V140H64V58L52 70L34 52L58 28Z" fill="#ffffff" stroke="#27272a" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="74" y="64" width="52" height="24" rx="4" fill="${c}"/>
+            <text x="100" y="80" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family="Kanit, sans-serif">${item.label}</text>
           </svg>
         `;
       }
-      if (produk.tipeIlustrasi === 'tyre') {
+      if (item.tipe === 'tyre') {
         return `
           <svg viewBox="0 0 200 160" class="w-36 h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="100" cy="84" r="44" fill="#1e293b"/>
-            <circle cx="100" cy="84" r="34" stroke="${warna}" stroke-width="5"/>
-            <circle cx="100" cy="84" r="18" fill="#cbd5e1"/>
-            <circle cx="100" cy="28" r="10" stroke="#64748b" stroke-width="3"/>
+            <circle cx="100" cy="84" r="44" fill="#18181b"/>
+            <circle cx="100" cy="84" r="34" stroke="${c}" stroke-width="5"/>
+            <circle cx="100" cy="84" r="18" fill="#e4e4e7"/>
+            <circle cx="100" cy="28" r="9" stroke="#71717a" stroke-width="3"/>
           </svg>
         `;
       }
-      if (produk.tipeIlustrasi === 'lanyard') {
+      if (item.tipe === 'lanyard') {
         return `
           <svg viewBox="0 0 200 160" class="w-36 h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M74 20L100 98L126 20" stroke="${warna}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="88" y="102" width="24" height="34" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+            <path d="M74 18L100 96L126 18" stroke="${c}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="88" y="100" width="24" height="36" rx="4" fill="#ffffff" stroke="#27272a" stroke-width="2.5"/>
           </svg>
         `;
       }
-      // Default: Keychain / Card / Sticker
       return `
         <svg viewBox="0 0 200 160" class="w-36 h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="100" cy="26" r="9" stroke="#64748b" stroke-width="3"/>
-          <rect x="64" y="38" width="72" height="96" rx="10" fill="#ffffff" stroke="#334155" stroke-width="3"/>
-          <rect x="74" y="50" width="52" height="44" rx="6" fill="#f1f5f9"/>
-          <rect x="74" y="102" width="52" height="18" rx="4" fill="${warna}"/>
-          <text x="100" y="114" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="700" font-family="sans-serif">${produk.labelGambar}</text>
+          <circle cx="100" cy="24" r="8" stroke="#71717a" stroke-width="3"/>
+          <rect x="64" y="36" width="72" height="98" rx="10" fill="#ffffff" stroke="#27272a" stroke-width="3"/>
+          <rect x="74" y="48" width="52" height="44" rx="6" fill="#f4f4f5"/>
+          <rect x="74" y="100" width="52" height="20" rx="4" fill="${c}"/>
+          <text x="100" y="114" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Kanit, sans-serif">${item.label}</text>
         </svg>
       `;
     }
 
-    function tampilkanPesan(teks) {
-      const box = document.getElementById('toast-notif');
-      document.getElementById('toast-teks').textContent = teks;
+    function tampilkanToast(pesan) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = pesan;
       box.classList.remove('hidden');
-      clearTimeout(window.__timerPesan);
-      window.__timerPesan = setTimeout(() => {
-        box.classList.add('hidden');
-      }, 2800);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
     }
 
-    function toggleCatatan() {
-      document.getElementById('box-catatan').classList.toggle('hidden');
-    }
-
-    // 4. NAVIGASI ANTAR 4 KONSEP LAYOUT
-    function gantiKonsep(namaKonsep) {
-      appState.konsepAktif = namaKonsep;
-
-      document.querySelectorAll('.konsep-section').forEach((sec) => {
-        sec.classList.add('hidden');
-      });
-      const target = document.getElementById('view-' + namaKonsep);
+    // 5. NAVIGASI ANTAR VIEW
+    function pindahView(namaView) {
+      state.viewAktif = namaView;
+      document.querySelectorAll('.view-section').forEach((el) => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + namaView);
       if (target) target.classList.remove('hidden');
 
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        const aktif = btn.getAttribute('data-tab') === namaKonsep;
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const navName = btn.getAttribute('data-nav');
+        const aktif = navName === namaView || (namaView === 'detail-produk' && navName === 'katalog');
         btn.className = aktif
-          ? 'tab-btn text-left p-2.5 rounded-lg border text-xs bg-slate-900 text-white border-slate-900 cursor-pointer'
-          : 'tab-btn text-left p-2.5 rounded-lg border text-xs bg-white text-slate-700 border-slate-200 hover:bg-slate-50 cursor-pointer';
+          ? 'nav-link px-3 py-2 rounded-lg text-zinc-900 bg-zinc-100 font-semibold transition cursor-pointer'
+          : 'nav-link px-3 py-2 rounded-lg text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 transition cursor-pointer';
       });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 5. KOMPONEN KARTU PRODUK REUSABLE
-    function buatKartuProduk(produk) {
-      return `
-        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="h-44 bg-slate-100 border-b border-slate-200 flex items-center justify-center p-4">
-              ${buatIlustrasiSVG(produk)}
+    function bukaKatalogDariNav() {
+      pindahView('beranda');
+      setTimeout(() => {
+        document.getElementById('section-katalog-item')?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    function scrollKeTopTeam() {
+      pindahView('beranda');
+      setTimeout(() => {
+        document.getElementById('section-top-team')?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    function toggleSearchBar() {
+      const panel = document.getElementById('search-bar-panel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('input-cari-global').focus();
+      }
+    }
+
+    function cariProdukGlobal(val) {
+      state.kataKunci = val.trim().toLowerCase();
+      if (state.viewAktif !== 'beranda') pindahView('beranda');
+      renderProdukUtama();
+    }
+
+    function bukaMobileMenu() {
+      const el = document.getElementById('mobile-menu-drawer');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function tutupMobileMenu() {
+      const el = document.getElementById('mobile-menu-drawer');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // 6. RENDER TOP TEAM & PRODUK PER ITEM
+    function renderTopTeams() {
+      const container = document.getElementById('grid-top-team');
+      container.innerHTML = TOP_TEAMS.map((t) => {
+        const aktif = state.teamFilter === t.id;
+        return `
+          <button
+            type="button"
+            onclick="filterBerdasarkanTeam('${t.id}')"
+            class="text-left p-4 rounded-xl border transition cursor-pointer ${
+              aktif
+                ? 'bg-zinc-900 text-white border-zinc-900'
+                : 'bg-white text-zinc-900 border-zinc-200 hover:border-zinc-400'
+            }"
+          >
+            <div class="w-8 h-1.5 rounded-full mb-3" style="background:${t.warna}"></div>
+            <div class="font-display font-bold text-sm leading-tight">${t.nama}</div>
+            <div class="text-[11px] mt-0.5 ${aktif ? 'text-zinc-300' : 'text-zinc-500'}">${t.sub}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterBerdasarkanTeam(teamId) {
+      state.teamFilter = teamId;
+      renderTopTeams();
+      renderProdukUtama();
+      if (teamId !== 'Semua') {
+        document.getElementById('section-katalog-item')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderKategoriPills() {
+      const container = document.getElementById('filter-kategori-pills');
+      container.innerHTML = KATEGORI_LIST.map((kat) => {
+        const aktif = state.kategoriFilter === kat;
+        return `
+          <button
+            type="button"
+            onclick="pilihKategori('${kat}')"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+              aktif
+                ? 'bg-zinc-900 text-white border-zinc-900'
+                : 'bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50'
+            }"
+          >
+            ${kat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pilihKategori(kat) {
+      state.kategoriFilter = kat;
+      renderKategoriPills();
+      renderProdukUtama();
+    }
+
+    function renderProdukUtama() {
+      const ka12 = PRODUK_LIST[0];
+      document.getElementById('hero-featured-svg').innerHTML = buatSVGProduk(ka12);
+
+      const hasil = PRODUK_LIST.filter((p) => {
+        const okTeam = state.teamFilter === 'Semua' || p.team === state.teamFilter;
+        const okKat = state.kategoriFilter === 'Semua' || p.kategori === state.kategoriFilter;
+        const okCari = !state.kataKunci ||
+          p.nama.toLowerCase().includes(state.kataKunci) ||
+          p.kategori.toLowerCase().includes(state.kataKunci);
+        return okTeam && okKat && okCari;
+      });
+
+      const info = [];
+      if (state.teamFilter !== 'Semua') info.push(`Tim: ${state.teamFilter}`);
+      if (state.kategoriFilter !== 'Semua') info.push(`Kategori: ${state.kategoriFilter}`);
+      if (state.kataKunci) info.push(`Pencarian: "${state.kataKunci}"`);
+      document.getElementById('label-filter-aktif').textContent = info.length
+        ? `Menampilkan ${hasil.length} item (${info.join(' • ')})`
+        : `Menampilkan ${hasil.length} item populer dari Wanefwan.`;
+
+      const grid = document.getElementById('grid-produk-utama');
+      if (hasil.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-zinc-200 rounded-xl p-8 text-center text-sm text-zinc-500">
+            Item tidak ditemukan. Coba reset filter tim atau kategori.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = hasil.map((item) => `
+        <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-zinc-300 transition">
+          <div onclick="bukaModalProduk('${item.id}')" class="cursor-pointer">
+            <div class="h-44 bg-zinc-100 border-b border-zinc-200 flex items-center justify-center p-4">
+              ${buatSVGProduk(item)}
             </div>
             <div class="p-4 space-y-1.5">
-              <div class="text-[11px] font-medium text-slate-500">${produk.kategori}</div>
-              <h3 class="font-heading font-bold text-sm text-slate-900 leading-snug">${produk.nama}</h3>
-              <div class="text-sm font-bold text-red-600 pt-0.5">${formatRupiah(produk.harga)}</div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-medium text-zinc-500">${item.kategori}</span>
+                <span class="font-semibold text-amber-500">★ ${item.rating} <span class="text-zinc-400 font-normal">(${item.ulasan})</span></span>
+              </div>
+              <h3 class="font-display font-bold text-base text-zinc-900 leading-snug">${item.nama}</h3>
+              <div class="font-display font-bold text-red-600 text-sm pt-0.5">${formatRupiah(item.harga)}</div>
             </div>
           </div>
           <div class="px-4 pb-4 flex items-center gap-2">
             <button
               type="button"
-              onclick="bukaQuickView('${produk.id}')"
-              class="flex-1 py-2 px-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-medium cursor-pointer"
+              onclick="bukaModalProduk('${item.id}')"
+              class="flex-1 py-2 rounded-lg border border-zinc-300 text-zinc-700 hover:bg-zinc-50 text-xs font-semibold cursor-pointer"
             >
-              Cek Detail
+              Detail Cepat
             </button>
             <button
               type="button"
-              onclick="tambahKeKeranjang('${produk.id}', ${produk.pakaiUkuran ? `'${appState.ukuranTerpilih}'` : 'null'})"
-              class="flex-1 py-2 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer"
+              onclick="tambahStandarKeKeranjang('${item.id}', '${item.pakaiUkuran ? 'L' : ''}', 1)"
+              class="flex-1 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold cursor-pointer"
             >
               + Keranjang
             </button>
           </div>
         </div>
-      `;
+      `).join('');
     }
 
-    // 6. RENDER KONSEP 1
-    function renderKonsep1() {
-      const ka12 = DATA_PRODUK.find((p) => p.id === 'tee-ka12');
-      document.getElementById('hero-svg-k1').innerHTML = buatIlustrasiSVG(ka12);
+    // 7. MODAL DETAIL PRODUK
+    function bukaModalProduk(id) {
+      const p = PRODUK_LIST.find((x) => x.id === id);
+      if (!p) return;
+      state.produkModalId = id;
+      state.ukuranModal = 'L';
+      state.qtyModal = 1;
 
-      // Pills kategori
-      const pillsEl = document.getElementById('k1-category-pills');
-      pillsEl.innerHTML = DAFTAR_KATEGORI.map((kat) => {
-        const aktif = appState.kategoriKonsep1 === kat;
-        return `
-          <button
-            type="button"
-            onclick="pilihKategoriKonsep1('${kat}')"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${
-              aktif
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
-            }"
-          >
-            ${kat}
-          </button>
-        `;
-      }).join('');
+      document.getElementById('modal-kategori').textContent = `${p.kategori} • ${p.team}`;
+      document.getElementById('modal-gambar').innerHTML = buatSVGProduk(p);
+      document.getElementById('modal-nama').textContent = p.nama;
+      document.getElementById('modal-rating').textContent = `★ ${p.rating} (${p.ulasan} ulasan)`;
+      document.getElementById('modal-harga').textContent = formatRupiah(p.harga);
+      document.getElementById('modal-deskripsi').textContent = p.deskripsi;
+      document.getElementById('modal-qty').textContent = '1';
 
-      const hasil = appState.kategoriKonsep1 === 'Semua'
-        ? DATA_PRODUK
-        : DATA_PRODUK.filter((p) => p.kategori === appState.kategoriKonsep1);
-
-      document.getElementById('k1-count').textContent = `Menampilkan ${hasil.length} produk`;
-      document.getElementById('k1-product-grid').innerHTML = hasil.map(buatKartuProduk).join('');
-    }
-
-    function pilihKategoriKonsep1(kat) {
-      appState.kategoriKonsep1 = kat;
-      renderKonsep1();
-    }
-
-    // 7. RENDER KONSEP 2 (FOKUS KAOS T-SHIRT KA12)
-    function renderKonsep2() {
-      const ka12 = DATA_PRODUK.find((p) => p.id === 'tee-ka12');
-      document.getElementById('k2-main-preview').innerHTML = buatIlustrasiSVG(ka12);
-
-      const sizeContainer = document.getElementById('k2-size-buttons');
-      sizeContainer.innerHTML = DAFTAR_UKURAN.map((sz) => {
-        const aktif = appState.ukuranTerpilih === sz;
-        return `
-          <button
-            type="button"
-            onclick="pilihUkuran('${sz}')"
-            class="w-11 h-10 rounded-lg text-xs font-bold border cursor-pointer ${
-              aktif
-                ? 'bg-red-600 text-white border-red-600'
-                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
-            }"
-          >
-            ${sz}
-          </button>
-        `;
-      }).join('');
-
-      const lainnya = DATA_PRODUK.filter((p) => p.id !== 'tee-ka12').slice(0, 4);
-      document.getElementById('k2-related-grid').innerHTML = lainnya.map(buatKartuProduk).join('');
-    }
-
-    function pilihUkuran(sz) {
-      appState.ukuranTerpilih = sz;
-      renderKonsep2();
-    }
-
-    function tambahKa12DariKonsep2() {
-      tambahKeKeranjang('tee-ka12', appState.ukuranTerpilih);
-    }
-
-    // 8. RENDER KONSEP 3 (KATALOG + FILTER SIDEBAR)
-    function renderKonsep3() {
-      const catListEl = document.getElementById('k3-category-list');
-      catListEl.innerHTML = DAFTAR_KATEGORI.map((kat) => {
-        const aktif = appState.kategoriKonsep3 === kat;
-        return `
-          <button
-            type="button"
-            onclick="pilihKategoriKonsep3('${kat}')"
-            class="w-full text-left px-2.5 py-1.5 rounded-md cursor-pointer ${
-              aktif
-                ? 'bg-slate-900 text-white font-semibold'
-                : 'text-slate-600 hover:bg-slate-100'
-            }"
-          >
-            ${kat}
-          </button>
-        `;
-      }).join('');
-
-      const kataKunci = (document.getElementById('k3-search')?.value || '').toLowerCase().trim();
-      const filterHarga = document.getElementById('k3-price-filter')?.value || 'all';
-      const urutan = document.getElementById('k3-sort')?.value || 'default';
-
-      let list = DATA_PRODUK.filter((p) => {
-        const cocokKategori = appState.kategoriKonsep3 === 'Semua' || p.kategori === appState.kategoriKonsep3;
-        const cocokNama = p.nama.toLowerCase().includes(kataKunci) || p.kategori.toLowerCase().includes(kataKunci);
-        let cocokHarga = true;
-        if (filterHarga === 'under25') cocokHarga = p.harga < 25000;
-        if (filterHarga === '25to60') cocokHarga = p.harga >= 25000 && p.harga <= 60000;
-        if (filterHarga === 'above60') cocokHarga = p.harga > 60000;
-        return cocokKategori && cocokNama && cocokHarga;
-      });
-
-      if (urutan === 'price-asc') list = [...list].sort((a, b) => a.harga - b.harga);
-      if (urutan === 'price-desc') list = [...list].sort((a, b) => b.harga - a.harga);
-
-      document.getElementById('k3-result-info').textContent = `Menampilkan ${list.length} dari ${DATA_PRODUK.length} produk`;
-      const gridEl = document.getElementById('k3-product-grid');
-
-      if (list.length === 0) {
-        gridEl.innerHTML = `
-          <div class="col-span-full bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-500">
-            Produk tidak ditemukan. Coba ubah kata kunci atau reset filter.
-          </div>
-        `;
-        return;
-      }
-
-      gridEl.innerHTML = list.map(buatKartuProduk).join('');
-    }
-
-    function pilihKategoriKonsep3(kat) {
-      appState.kategoriKonsep3 = kat;
-      renderKonsep3();
-    }
-
-    function resetFilterKonsep3() {
-      appState.kategoriKonsep3 = 'Semua';
-      document.getElementById('k3-search').value = '';
-      document.getElementById('k3-price-filter').value = 'all';
-      document.getElementById('k3-sort').value = 'default';
-      renderKonsep3();
-    }
-
-    // 9. RENDER KONSEP 4 (LOOKBOOK / EDITORIAL RINGAN)
-    function renderKonsep4() {
-      const ka12 = DATA_PRODUK.find((p) => p.id === 'tee-ka12');
-      const keychain = DATA_PRODUK.find((p) => p.id === 'ak-driver-2026');
-      document.getElementById('k4-lookbook-1').innerHTML = buatIlustrasiSVG(ka12);
-      document.getElementById('k4-lookbook-2').innerHTML = buatIlustrasiSVG(keychain);
-
-      const pilihan = [
-        DATA_PRODUK.find((p) => p.id === 'tee-ka12'),
-        DATA_PRODUK.find((p) => p.id === 'dc-driver-card'),
-        DATA_PRODUK.find((p) => p.id === 'pc-holder')
-      ].filter(Boolean);
-
-      document.getElementById('k4-featured-list').innerHTML = pilihan.map(buatKartuProduk).join('');
-    }
-
-    // 10. QUICK VIEW MODAL
-    let qvProdukId = null;
-    let qvUkuran = 'L';
-
-    function bukaQuickView(idProduk) {
-      const produk = DATA_PRODUK.find((p) => p.id === idProduk);
-      if (!produk) return;
-
-      qvProdukId = idProduk;
-      qvUkuran = appState.ukuranTerpilih;
-
-      document.getElementById('qv-kategori').textContent = produk.kategori;
-      document.getElementById('qv-nama').textContent = produk.nama;
-      document.getElementById('qv-harga').textContent = formatRupiah(produk.harga);
-      document.getElementById('qv-deskripsi').textContent = produk.deskripsi;
-      document.getElementById('qv-ilustrasi').innerHTML = buatIlustrasiSVG(produk);
-
-      const sizeWrapper = document.getElementById('qv-size-wrapper');
-      if (produk.pakaiUkuran) {
-        sizeWrapper.classList.remove('hidden');
-        renderQuickViewSizes();
+      const sizeWrap = document.getElementById('modal-size-wrap');
+      if (p.pakaiUkuran) {
+        sizeWrap.classList.remove('hidden');
+        renderModalSizes();
       } else {
-        sizeWrapper.classList.add('hidden');
+        sizeWrap.classList.add('hidden');
       }
 
-      document.getElementById('qv-btn-tambah').onclick = () => {
-        tambahKeKeranjang(produk.id, produk.pakaiUkuran ? qvUkuran : null);
-        tutupQuickView();
+      document.getElementById('modal-btn-tambah').onclick = () => {
+        tambahStandarKeKeranjang(p.id, p.pakaiUkuran ? state.ukuranModal : '', state.qtyModal);
+        tutupModalProduk();
       };
 
-      const modal = document.getElementById('modal-quickview');
+      const modal = document.getElementById('modal-produk');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function renderQuickViewSizes() {
-      const box = document.getElementById('qv-size-options');
-      box.innerHTML = DAFTAR_UKURAN.map((sz) => {
-        const aktif = qvUkuran === sz;
+    function renderModalSizes() {
+      document.getElementById('modal-size-options').innerHTML = UKURAN_LIST.map((sz) => {
+        const aktif = state.ukuranModal === sz;
         return `
           <button
             type="button"
-            onclick="qvUkuran = '${sz}'; renderQuickViewSizes();"
-            class="px-2.5 py-1 rounded text-xs font-semibold border cursor-pointer ${
-              aktif ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'
+            onclick="state.ukuranModal='${sz}'; renderModalSizes();"
+            class="px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+              aktif ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-700 border-zinc-300'
             }"
-          >
-            ${sz}
-          </button>
+          >${sz}</button>
         `;
       }).join('');
     }
 
-    function tutupQuickView() {
-      const modal = document.getElementById('modal-quickview');
+    function ubahQtyModal(delta) {
+      state.qtyModal = Math.max(1, state.qtyModal + delta);
+      document.getElementById('modal-qty').textContent = state.qtyModal;
+    }
+
+    function tutupModalProduk() {
+      const modal = document.getElementById('modal-produk');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    // 11. KERANJANG SEDERHANA
-    function tambahKeKeranjang(idProduk, ukuran = null) {
-      const produk = DATA_PRODUK.find((p) => p.id === idProduk);
-      if (!produk) return;
+    function bukaHalamanDetailDariModal() {
+      const id = state.produkModalId || 'tee-ka12';
+      tutupModalProduk();
+      bukaHalamanDetailProduk(id);
+    }
 
-      const sudahAda = appState.keranjang.find((item) => item.id === idProduk && item.ukuran === ukuran);
-      if (sudahAda) {
-        sudahAda.jumlah += 1;
+    // 8. FULL PRODUCT DETAIL PAGE (PDP)
+    function bukaHalamanDetailProduk(id) {
+      const p = PRODUK_LIST.find((x) => x.id === id);
+      if (!p) return;
+      state.produkPdpId = id;
+      state.ukuranPdp = 'L';
+      state.qtyPdp = 1;
+
+      document.getElementById('pdp-breadcrumb-nama').textContent = p.nama;
+      document.getElementById('pdp-gambar-utama').innerHTML = buatSVGProduk(p);
+      document.getElementById('pdp-team-badge').textContent = p.team;
+      document.getElementById('pdp-kategori').textContent = p.kategori;
+      document.getElementById('pdp-nama').textContent = p.nama;
+      document.getElementById('pdp-rating').textContent = `★ ${p.rating} (${p.ulasan} ulasan)`;
+      document.getElementById('pdp-stok').textContent = p.stok;
+      document.getElementById('pdp-harga').textContent = formatRupiah(p.harga);
+      document.getElementById('pdp-deskripsi').textContent = p.deskripsi;
+      document.getElementById('pdp-qty').textContent = '1';
+
+      document.getElementById('pdp-spesifikasi').innerHTML = p.spesifikasi.map((s) => `<li>${s}</li>`).join('');
+
+      const sizeSec = document.getElementById('pdp-size-section');
+      if (p.pakaiUkuran) {
+        sizeSec.classList.remove('hidden');
+        renderPDPSizes();
       } else {
-        appState.keranjang.push({ id: idProduk, ukuran, jumlah: 1 });
+        sizeSec.classList.add('hidden');
       }
 
-      updateTampilanKeranjang();
-      tampilkanPesan(`${produk.nama}${ukuran ? ' (' + ukuran + ')' : ''} ditambahkan ke keranjang.`);
+      document.getElementById('pdp-btn-tambah').onclick = () => {
+        tambahStandarKeKeranjang(p.id, p.pakaiUkuran ? state.ukuranPdp : '', state.qtyPdp);
+      };
+
+      pindahView('detail-produk');
     }
 
-    function ubahJumlahKeranjang(index, delta) {
-      const item = appState.keranjang[index];
-      if (!item) return;
-      item.jumlah += delta;
-      if (item.jumlah <= 0) {
-        appState.keranjang.splice(index, 1);
-      }
-      updateTampilanKeranjang();
-    }
-
-    function updateTampilanKeranjang() {
-      const totalItem = appState.keranjang.reduce((acc, item) => acc + item.jumlah, 0);
-      const totalHarga = appState.keranjang.reduce((acc, item) => {
-        const p = DATA_PRODUK.find((prod) => prod.id === item.id);
-        return acc + (p ? p.harga * item.jumlah : 0);
-      }, 0);
-
-      document.getElementById('badge-keranjang').textContent = totalItem;
-      document.getElementById('total-keranjang').textContent = formatRupiah(totalHarga);
-
-      const listEl = document.getElementById('list-item-keranjang');
-      if (appState.keranjang.length === 0) {
-        listEl.innerHTML = `
-          <div class="p-6 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-xl">
-            Keranjang masih kosong. Silakan pilih produk dari katalog.
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = appState.keranjang.map((item, idx) => {
-        const p = DATA_PRODUK.find((prod) => prod.id === item.id);
-        if (!p) return '';
+    function renderPDPSizes() {
+      document.getElementById('pdp-size-buttons').innerHTML = UKURAN_LIST.map((sz) => {
+        const aktif = state.ukuranPdp === sz;
         return `
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="font-semibold text-xs text-slate-900 truncate">${p.nama}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">
-                ${item.ukuran ? 'Ukuran: ' + item.ukuran + ' • ' : ''}${formatRupiah(p.harga)}
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="ubahJumlahKeranjang(${idx}, -1)" class="w-6 h-6 rounded bg-white border border-slate-300 text-xs font-bold cursor-pointer">-</button>
-              <span class="w-5 text-center text-xs font-semibold">${item.jumlah}</span>
-              <button type="button" onclick="ubahJumlahKeranjang(${idx}, 1)" class="w-6 h-6 rounded bg-white border border-slate-300 text-xs font-bold cursor-pointer">+</button>
-            </div>
-          </div>
+          <button
+            type="button"
+            onclick="state.ukuranPdp='${sz}'; renderPDPSizes();"
+            class="w-11 h-10 rounded-xl text-xs font-bold border cursor-pointer ${
+              aktif ? 'bg-red-600 text-white border-red-600' : 'bg-white text-zinc-700 border-zinc-300 hover:bg-zinc-50'
+            }"
+          >${sz}</button>
         `;
       }).join('');
     }
 
+    function ubahQtyPDP(delta) {
+      state.qtyPdp = Math.max(1, state.qtyPdp + delta);
+      document.getElementById('pdp-qty').textContent = state.qtyPdp;
+    }
+
+    // 9. FLOW PRODUK CUSTOM
+    function updatePreviewCustom() {
+      const selItem = document.getElementById('custom-item');
+      const namaItem = selItem.value;
+      const harga = Number(selItem.options[selItem.selectedIndex].getAttribute('data-harga'));
+      const ukuran = document.getElementById('custom-size').value;
+      const nama = (document.getElementById('custom-nama').value || 'NAMA').toUpperCase();
+      const nomor = document.getElementById('custom-nomor').value || '00';
+      const [hexDasar, labelDasar] = document.getElementById('custom-warna-dasar').value.split('|');
+      const [hexAksen, labelAksen] = document.getElementById('custom-warna-aksen').value.split('|');
+      const catatan = document.getElementById('custom-catatan').value.trim() || '-';
+
+      const previewBox = document.getElementById('custom-preview-box');
+      previewBox.style.backgroundColor = hexDasar;
+      previewBox.style.color = hexDasar === '#ffffff' ? '#18181b' : '#ffffff';
+
+      document.getElementById('preview-label-nama').textContent = nama;
+      const elNomor = document.getElementById('preview-label-nomor');
+      elNomor.textContent = nomor;
+      elNomor.style.color = hexAksen;
+
+      document.getElementById('sum-item').textContent = namaItem;
+      document.getElementById('sum-size').textContent = namaItem.includes('Keychain') ? 'Standar' : ukuran;
+      document.getElementById('sum-warna-dasar').textContent = labelDasar;
+      document.getElementById('sum-warna-aksen').textContent = labelAksen;
+      document.getElementById('sum-catatan').textContent = catatan;
+      document.getElementById('sum-harga').textContent = formatRupiah(harga);
+    }
+
+    function submitPesananCustom(e) {
+      e.preventDefault();
+      const selItem = document.getElementById('custom-item');
+      const namaItem = selItem.value;
+      const harga = Number(selItem.options[selItem.selectedIndex].getAttribute('data-harga'));
+      const ukuran = namaItem.includes('Keychain') ? '' : document.getElementById('custom-size').value;
+      const nama = (document.getElementById('custom-nama').value || '').trim().toUpperCase();
+      const nomor = (document.getElementById('custom-nomor').value || '').trim();
+      const labelDasar = document.getElementById('custom-warna-dasar').value.split('|')[1];
+      const labelAksen = document.getElementById('custom-warna-aksen').value.split('|')[1];
+      const catatan = document.getElementById('custom-catatan').value.trim();
+
+      state.keranjang.push({
+        id: 'custom-' + Date.now(),
+        nama: namaItem,
+        harga,
+        ukuran,
+        qty: 1,
+        isCustom: true,
+        detailCustom: `Nama: ${nama} • No: #${nomor} • ${labelDasar} / ${labelAksen}${catatan ? ' • Catatan: ' + catatan : ''}`
+      });
+
+      renderKeranjang();
+      tampilkanToast(`Pesanan custom "${namaItem}" ditambahkan ke keranjang.`);
+      bukaKeranjang();
+    }
+
+    // 10. KERANJANG BELANJA
+    function tambahStandarKeKeranjang(id, ukuran, qty) {
+      const p = PRODUK_LIST.find((x) => x.id === id);
+      if (!p) return;
+
+      const existing = state.keranjang.find((item) => !item.isCustom && item.id === id && item.ukuran === ukuran);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.keranjang.push({
+          id: p.id,
+          nama: p.nama,
+          harga: p.harga,
+          ukuran: ukuran || '',
+          qty,
+          isCustom: false
+        });
+      }
+
+      renderKeranjang();
+      tampilkanToast(`${p.nama}${ukuran ? ' (' + ukuran + ')' : ''} ditambahkan ke keranjang.`);
+    }
+
+    function ubahQtyKeranjang(idx, delta) {
+      const item = state.keranjang[idx];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.keranjang.splice(idx, 1);
+      renderKeranjang();
+    }
+
+    function renderKeranjang() {
+      const totalItem = state.keranjang.reduce((s, i) => s + i.qty, 0);
+      const subtotal = state.keranjang.reduce((s, i) => s + i.harga * i.qty, 0);
+
+      document.getElementById('badge-keranjang').textContent = totalItem;
+      document.getElementById('subtotal-keranjang').textContent = formatRupiah(subtotal);
+
+      const list = document.getElementById('list-keranjang');
+      if (state.keranjang.length === 0) {
+        list.innerHTML = `
+          <div class="p-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-300 rounded-xl">
+            Keranjang masih kosong. Yuk pilih item atau buat pesanan custom.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.keranjang.map((item, idx) => `
+        <div class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-zinc-900">
+                ${item.nama}
+                ${item.isCustom ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-red-100 text-red-700">Custom</span>' : ''}
+              </div>
+              <div class="text-[11px] text-zinc-500 mt-0.5">
+                ${item.ukuran ? 'Ukuran: ' + item.ukuran + ' • ' : ''}${formatRupiah(item.harga)}
+              </div>
+              ${item.detailCustom ? `<div class="text-[11px] text-zinc-600 mt-1 bg-white border border-zinc-200 rounded p-2">${item.detailCustom}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="ubahQtyKeranjang(${idx}, -1)" class="w-6 h-6 rounded bg-white border border-zinc-300 text-xs font-bold cursor-pointer">-</button>
+              <span class="w-5 text-center text-xs font-semibold">${item.qty}</span>
+              <button type="button" onclick="ubahQtyKeranjang(${idx}, 1)" class="w-6 h-6 rounded bg-white border border-zinc-300 text-xs font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function bukaKeranjang() {
-      const drawer = document.getElementById('drawer-keranjang');
-      drawer.classList.remove('hidden');
-      drawer.classList.add('flex');
+      const d = document.getElementById('drawer-keranjang');
+      d.classList.remove('hidden');
+      d.classList.add('flex');
     }
 
     function tutupKeranjang() {
-      const drawer = document.getElementById('drawer-keranjang');
-      drawer.classList.add('hidden');
-      drawer.classList.remove('flex');
+      const d = document.getElementById('drawer-keranjang');
+      d.classList.add('hidden');
+      d.classList.remove('flex');
     }
 
-    function simulasiCheckout() {
-      if (appState.keranjang.length === 0) {
-        tampilkanPesan('Keranjang masih kosong.');
+    function checkoutSimulasi() {
+      if (state.keranjang.length === 0) {
+        tampilkanToast('Keranjang masih kosong.');
         return;
       }
       tutupKeranjang();
-      tampilkanPesan('Simulasi checkout berhasil (prototipe frontend).');
+      tampilkanToast('Simulasi checkout berhasil dibuat (prototype frontend).');
     }
 
-    // 12. INISIALISASI HALAMAN
+    // 11. INIT
     document.addEventListener('DOMContentLoaded', () => {
-      renderKonsep1();
-      renderKonsep2();
-      renderKonsep3();
-      renderKonsep4();
-      updateTampilanKeranjang();
-      gantiKonsep('konsep1');
+      renderTopTeams();
+      renderKategoriPills();
+      renderProdukUtama();
+      updatePreviewCustom();
+      renderKeranjang();
+      pindahView('beranda');
     });
   </script>
 </body>
